@@ -66,13 +66,15 @@ const ERR={konsep:['Salah konsep','Balik dulu ke teorinya. Baca lagi konsepnya d
 /* ---- router ---- */
 const app=$('#app');
 let cleanup=null;
-const NAVOF={m:'modul',ulang:'modul',tes:'peta',rp:'cerita'};
+const NAVOF={latih:'kuasa',uji:'kuasa',lencana:'kuasa',tugas:'kelas',m:'modul',ulang:'modul',tes:'peta',rp:'cerita'};
 function route(){
+  putarHenti();
   if(cleanup){try{cleanup()}catch(e){}cleanup=null}
   document.body.classList.remove('cbt-on');
   const h=decodeURIComponent((location.hash||'#peta').slice(1)),k=h.indexOf('-'),base=k<0?h:h.slice(0,k),arg=k<0?'':h.slice(k+1);
   const V={peta:viewHome,modul:viewModules,m:viewModule,ulang:viewReview,tes:viewPlacement,lab:a=>a?viewLab(a):viewLabHub(),'3d':a=>a?view3D(a):view3DHub(),hitung:a=>a?viewHitungRun(a):viewHitung(),
-    tanya:viewTanya,latihan:a=>viewPractice(a||'all'),rumus:viewRumus,cbt:viewCBT,cerita:a=>a?viewCerita(a):viewCeritaList(),rencana:a=>a?viewRencanaSesi(+a):viewRencana(),panduan:viewPanduan};
+    tanya:viewTanya,latihan:a=>viewPractice(a||'all'),rumus:viewRumus,cbt:viewCBT,cerita:a=>a?viewCerita(a):viewCeritaList(),rencana:a=>a?viewRencanaSesi(+a):viewRencana(),panduan:viewPanduan,
+    kuasa:viewKuasa,latih:viewLatih,uji:viewUji,lencana:viewLencana,kelas:viewKelas,tugas:viewTugas};
   const nv=V[base]?(NAVOF[base]||base):'peta';
   $$('.nav a').forEach(a=>{if(a.dataset.v===nv){a.setAttribute('aria-current','page');const n=a.parentNode;n.scrollLeft=a.offsetLeft-n.offsetLeft-60}else a.removeAttribute('aria-current')});
   (V[base]||viewHome)(arg);window.scrollTo(0,0);
@@ -102,9 +104,9 @@ function qWidget(q,{num,onAnswer,again}={}){
 }
 /* rangkaian tes singkat: semua soal tampil, nilai di akhir */
 function quizRun(box,qs,{pass=70,done,title='Tes'}={}){
-  box.innerHTML='';let a=0,c=0;const bar=document.createElement('p');bar.className='mono';box.appendChild(bar);const up=()=>bar.textContent=`Terjawab ${a}/${qs.length} · benar ${c}`;up();
+  box.innerHTML='';let a=0,c=0;const res=[];const bar=document.createElement('p');bar.className='mono';box.appendChild(bar);const up=()=>bar.textContent=`Terjawab ${a}/${qs.length} · benar ${c}`;up();
   const g=document.createElement('div');g.className='grid';box.appendChild(g);
-  qs.forEach((q,i)=>g.appendChild(qWidget(q,{num:`Soal ${i+1}`,onAnswer:ok=>{a++;if(ok)c++;up();if(a===qs.length){const p=Math.round(100*c/qs.length),r=document.createElement('div');r.className='card';r.style.marginTop='12px';r.innerHTML=`<h3>${title}: ${p}% · <span class="${p>=pass?'okc':'noc'}">${p>=pass?'lulus':'belum lulus'}</span></h3><div class="qres"></div>`;box.appendChild(r);done&&done(p,p>=pass,$('.qres',r));r.scrollIntoView({block:'nearest'})}}})));
+  qs.forEach((q,i)=>g.appendChild(qWidget(q,{num:`Soal ${i+1}`,onAnswer:ok=>{a++;res.push([q,ok]);if(ok)c++;up();if(a===qs.length){const p=Math.round(100*c/qs.length),r=document.createElement('div');r.className='card';r.style.marginTop='12px';r.innerHTML=`<h3>${title}: ${p}% · <span class="${p>=pass?'okc':'noc'}">${p>=pass?'lulus':'belum lulus'}</span></h3><div class="qres"></div>`;box.appendChild(r);done&&done(p,p>=pass,$('.qres',r),res);r.scrollIntoView({block:'nearest'})}}})));
 }
 
 /* =================== PETA =================== */
@@ -135,6 +137,7 @@ function viewHome(){
       <p class="muted" style="font-size:.9rem">Runtunan: <b>${streak()} hari</b> mencapai target</p></div>
   </section>
   ${S.pindah?`<section class="section card" style="border-left:4px solid var(--r4)"><h2>Progres versi 1 sudah dipindahkan</h2><p>${S.pindah.up} tanda lulus, catatan kesalahan, dan soal yang salah mengikuti susunan 50 bab.${S.pindah.pecah.length?` ${S.pindah.pecah.length} materi lama dipecah menjadi beberapa bab, jadi bab hasil pecahannya perlu tes naik tangga lagi.`:''}${S.pindah.plan?' Rencana belajarmu dimulai ulang dari hari ini karena jumlah babnya berubah.':''}</p><button class="btn sm" id="pdok">Mengerti</button></section>`:''}
+  ${homeCard()}
   <div class="stats section">
     <div><span class="eyebrow">Anak tangga dinaiki</span><b>${up}/${CORE.length}</b></div>
     <div><span class="eyebrow">Soal dijawab</span><b>${idn(tot.n)}</b></div>
@@ -181,7 +184,7 @@ function viewModules(){
 /* contoh yang dibuka langkah demi langkah */
 function exCard(x,label){const c=document.createElement('div');c.className='card';c.innerHTML=`<p class="eyebrow">${label}</p><p class="qstem">${fmt(x.q)}</p><ol class="steps">${x.s.map(s=>`<li hidden><div>${fmt(s[0])}</div><div class="why"><b>Kenapa?</b> ${fmt(s[1])}</div></li>`).join('')}</ol><div class="mdf" hidden><b>Modifikasi.</b> ${fmt(x.m)}</div><div class="row" style="gap:8px"><button class="btn primary sm" data-n>Buka langkah 1</button><button class="btn sm" data-all>Buka semua</button></div>`;
   const li=$$('li',c);let n=0;const up=()=>{li.forEach((e,z)=>e.hidden=z>=n);$('.mdf',c).hidden=n<li.length;const b=$('[data-n]',c);b.textContent=n<li.length?`Buka langkah ${n+1}`:'Tutup lagi';$('[data-all]',c).hidden=n>=li.length};
-  $('[data-n]',c).onclick=()=>{n=n<li.length?n+1:0;up()};$('[data-all]',c).onclick=()=>{n=li.length;up()};return c}
+  $('[data-n]',c).onclick=()=>{n=n<li.length?n+1:0;up()};$('[data-all]',c).onclick=()=>{n=li.length;up()};pasangPutar(c,x,k=>{n=k;up()},()=>{n=0;up()});return c}
 function viewModule(arg){
   const [id,tab0]=arg.split('-');const m=MOD[id];if(!m){location.hash='modul';return}
   const i=MODS.indexOf(m),prev=m.th===8?null:MODS[i-1],next=m.th===8||i+1>=CORE.length?null:MODS[i+1],ls=labsOf(id),s3=s3of(id);
@@ -194,7 +197,7 @@ function viewModule(arg){
   <section class="section row" style="justify-content:space-between">${prev?`<a class="btn" href="#m-${prev.id}">← ${esc(prev.t)}</a>`:'<span></span>'}${next?`<a class="btn" href="#m-${next.id}">${esc(next.t)} →</a>`:'<span></span>'}</section>`;
   const body=$('#mbody');let lc=null;cleanup=()=>lc&&lc();
   const goBtn=(k,l)=>`<section class="section"><button class="btn primary" data-go="${k}">${l}</button></section>`;
-  const show=k=>{if(lc){lc();lc=null}if(!tabs.some(t=>t[0]===k))k='materi';$$('[data-mt]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mt===k));
+  const show=k=>{if(lc){lc();lc=null}if(!tabs.some(t=>t[0]===k))k='materi';putarHenti();$$('[data-mt]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mt===k));
     if(k==='materi'){S.read[id]=1;save();body.innerHTML=`<section class="grid g2" style="margin-top:6px"><div class="callout mn"><p class="eyebrow">Mulai dari sini</p><h3 style="margin-top:4px">${fmt(m.story[0])}</h3><p style="margin:.4em 0 0">${fmt(m.story[1])}</p></div><div class="card"><p class="eyebrow">Setelah modul ini kamu bisa</p><ul style="padding-left:1.1em;margin:.4em 0 0">${m.obj.map(t=>`<li>${fmt(t)}</li>`).join('')}</ul></div></section>
       <section class="section bridge prose"><p class="eyebrow">Kenapa materi ini penting</p><p>${fmt(m.vid)}</p>${KE[id].length?`<p class="muted">Dipakai lagi di: ${KE[id].map(t=>`<a href="#m-${t}">${esc(MOD[t].t)}</a>`).join(', ')}</p>`:''}</section>
       <section class="section prose">${wrapTbl(fmt(m.core))}</section>
@@ -206,7 +209,7 @@ function viewModule(arg){
     else if(k==='contoh'){body.innerHTML=`<p class="muted" style="max-width:68ch">Coba tebak langkah berikutnya sebelum membukanya. Yang penting bukan jawabannya, tetapi <b>kenapa</b> langkahnya begitu.</p><div class="grid" id="exs"></div>${goBtn('kerja','Lanjut ke tahap 3: kerjakan sendiri')}`;
       m.ex.forEach((x,j)=>$('#exs').appendChild(exCard(x,`Contoh ${j+1}`)))}
     else if(k==='kerja'){let lv=0;const paint=()=>{const qs=draw([id],5,lv?[lv]:null);const g=$('#mq');g.innerHTML='';let c=0,a=0;qs.sort((x,y)=>x.l-y.l).forEach((q,z)=>g.appendChild(qWidget(q,{num:`Soal ${z+1}`,again:true,onAnswer:ok=>{a++;if(ok)c++;$('#mqs').textContent=`Benar ${c} dari ${a}`}})));$('#mqs').textContent=''};
-      body.innerHTML=`<p class="muted" style="max-width:68ch">Kerjakan di kertas, baru pilih jawabannya. Angkanya dibuat baru setiap kali, jadi kamu bisa berlatih sampai lancar.</p><div class="row" style="justify-content:space-between"><div class="row" style="gap:6px">${[[0,'Campur'],[1,'Dasar'],[2,'Menengah'],[3,'Penalaran']].map(([v,l])=>`<button class="chip" data-lv="${v}" aria-pressed="${!v}">${l}</button>`).join('')}</div><button class="btn sm" id="mnew">5 soal baru</button></div><p class="mono" id="mqs" aria-live="polite"></p><div class="grid" id="mq"></div><section class="section row" style="gap:8px"><button class="btn primary" data-go="dalam">Lanjut ke pendalaman</button><button class="btn" data-go="naik">Langsung tes naik tangga</button></section>`;
+      body.innerHTML=`${skCard(id)}<h3 style="margin:20px 0 6px">Atau soal campuran satu bab</h3><p class="muted" style="max-width:68ch">Kerjakan di kertas, baru pilih jawabannya. Angkanya dibuat baru setiap kali, jadi kamu bisa berlatih sampai lancar.</p><div class="row" style="justify-content:space-between"><div class="row" style="gap:6px">${[[0,'Campur'],[1,'Dasar'],[2,'Menengah'],[3,'Penalaran']].map(([v,l])=>`<button class="chip" data-lv="${v}" aria-pressed="${!v}">${l}</button>`).join('')}</div><button class="btn sm" id="mnew">5 soal baru</button></div><p class="mono" id="mqs" aria-live="polite"></p><div class="grid" id="mq"></div><section class="section row" style="gap:8px"><button class="btn primary" data-go="dalam">Lanjut ke pendalaman</button><button class="btn" data-go="naik">Langsung tes naik tangga</button></section>`;
       $$('[data-lv]',body).forEach(b=>b.onclick=()=>{lv=+b.dataset.lv;$$('[data-lv]',body).forEach(x=>x.setAttribute('aria-pressed',x===b));paint()});$('#mnew').onclick=()=>{paint();window.scrollTo(0,0)};paint()}
     else if(k==='dalam'){body.innerHTML=`<p class="muted" style="max-width:68ch">Bagian ini menjawab "kenapa begitu" dan "apa hubungannya dengan bab lain". Baca setelah tiga tahap di atas terasa ringan. Tes naik tangga tidak bergantung pada bagian ini.</p><section class="section prose">${wrapTbl(fmt(m.deep))}</section><section class="section"><h2>Soal tantangan</h2><p class="muted">Kerjakan dulu di kertas paling sedikit 10 menit sebelum membuka langkahnya.</p><div id="tnt"></div></section>${goBtn('naik','Siap? Tes naik tangga')}`;$('#tnt').appendChild(exCard(m.tan,'Tantangan'))}
     else if(k==='lab'){body.innerHTML=`${ls.length>1?`<div class="tabs">${ls.map((l,j)=>`<button class="chip" data-lb="${j}" aria-pressed="${!j}">${esc(l.t)}</button>`).join('')}</div>`:''}<p class="muted" id="ld"></p><div id="lbox"></div>`;
@@ -217,9 +220,10 @@ function viewModule(arg){
       body.innerHTML=`<div class="grid g2"><div class="card"><h3>Tanda kamu boleh naik</h3><p class="muted">Jujur pada diri sendiri. Centang kalau memang sudah bisa.</p>${m.gate.map((g,j)=>`<label class="gate"><input type="checkbox" data-g="${j}" ${G[j]?'checked':''}><span>${fmt(g)}</span></label>`).join('')}</div>
       <div class="card"><h3>Tes 10 soal, lulus 80%</h3><p class="muted">Soalnya campuran dasar sampai penalaran dan tidak akan sama dengan latihanmu.${S.up[id]?` Nilai terbaikmu ${S.up[id].p}%.`:''}</p><button class="btn primary" id="ngo">${S.up[id]?'Tes lagi':'Mulai tes'}</button></div></div><div id="nbox" class="section"></div>`;
       $$('[data-g]',body).forEach(c=>c.onchange=()=>{G[c.dataset.g]=c.checked?1:0;save()});
-      $('#ngo').onclick=()=>{$('#ngo').hidden=true;quizRun($('#nbox'),draw([id],10).sort((a,b)=>a.l-b.l),{pass:80,title:'Tes naik tangga',done:(p,ok,r)=>{$('#ngo').hidden=false;$('#ngo').textContent='Tes lagi';
+      $('#ngo').onclick=()=>{$('#ngo').hidden=true;quizRun($('#nbox'),draw([id],10).sort((a,b)=>a.l-b.l),{pass:80,title:'Tes naik tangga',done:(p,ok,r,res)=>{const LL=nilaiUji(res);catat('Tes naik tangga: '+m.t,10,res.filter(x=>x[1]).length);$('#ngo').hidden=false;$('#ngo').textContent='Tes lagi';
         if(ok){const o=S.up[id];S.up[id]={p:Math.max(p,o?o.p:0),d:dISO()};if(!S.rev[id])S.rev[id]={n:0,next:addDay(REV[0])};save()}
         r.innerHTML=ok?`<p>Kamu naik satu anak tangga. Materi ini akan muncul lagi untuk diulang besok, lalu 3, 7, 14, dan 30 hari berikutnya.</p>${next?`<a class="btn primary" href="#m-${next.id}">Naik ke ${esc(next.t)}</a>`:'<a class="btn primary" href="#cbt">Sampai di puncak. Coba CBT</a>'}`:`<p>Belum sampai 80%. Lihat jenis kesalahanmu di atas, ulangi tahap yang sesuai, lalu coba lagi. Tidak ada batas percobaan.</p><button class="btn" id="nb1">Ulangi konsep</button> <button class="btn" id="nb3">Latihan lagi</button>`;
+        r.insertAdjacentHTML('beforeend',`<h3 style="margin-top:16px">Perubahan keterampilan</h3>${naikHTML(LL)}`);
         const b1=$('#nb1'),b3=$('#nb3');if(b1){b1.onclick=()=>{show('materi');window.scrollTo(0,0)};b3.onclick=()=>{show('kerja');window.scrollTo(0,0)}}}})}}
     $$('[data-go]',body).forEach(b=>b.onclick=()=>{show(b.dataset.go);window.scrollTo(0,0)})};
   $$('[data-mt]').forEach(b=>b.onclick=()=>show(b.dataset.mt));show(tab0||'materi');

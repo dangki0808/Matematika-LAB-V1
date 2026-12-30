@@ -395,6 +395,31 @@ textarea{width:100%;resize:vertical;margin-top:8px}
 .v3stage{min-height:0}.v3lbl{padding:2px 7px}.v3load{position:static;min-height:160px}
 .modcard .muted{line-height:1.55}
 @media (max-width:520px){.hero h1{font-size:1.9rem}.qcard,.card{padding:15px}.tbar{grid-template-columns:minmax(0,120px) minmax(0,1fr) 44px}}
+.top .wrap{max-width:1420px}
+@media (max-width:1440px){.top .wrap{max-width:1120px;flex-wrap:wrap;gap:4px 12px;padding-block:8px}.nav{order:3;margin-left:0;width:100%}#sndbtn{margin-left:auto}.examtop,.cbt-head{top:0}}
+.lvd{display:inline-block;flex:none;width:14px;height:14px;border-radius:50%;border:2px solid #6B6088;vertical-align:-2px}
+.lvd.l1{border-color:var(--r1);background:linear-gradient(0deg,var(--r1) 28%,transparent 28%)}.lvd.l2{border-color:var(--r3);background:linear-gradient(0deg,var(--r3) 50%,transparent 50%)}.lvd.l3{border-color:var(--r4);background:var(--r4)}.lvd.l4{border-color:var(--orange);background:var(--orange);box-shadow:0 0 0 1px var(--bg),0 0 0 2.5px var(--orange)}
+.lvbar{display:flex;height:14px;border-radius:7px;overflow:hidden;gap:2px;margin:12px 0}.lvbar i{min-width:3px}.lvbar .l0{background:#3A3052}.lvbar .l1{background:var(--r1)}.lvbar .l2{background:var(--r3)}.lvbar .l3{background:var(--r4)}.lvbar .l4{background:var(--orange)}
+.lvleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.88rem}.lvd.l4{width:10px;height:10px;margin:0 2px;border-width:1px}#lh,#lk{margin-top:12px}.kpct{font:800 3rem/1.1 var(--f-display);margin-top:6px}.big{font:700 1.4rem var(--f-display)}
+.misi{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:.93rem}
+.h1s{font-size:clamp(1.6rem,4vw,2.3rem);margin-top:12px}
+.kbab{padding:14px 0 4px}.kbt{font-weight:700;color:var(--ink);text-decoration:none}.kbt:hover{text-decoration:underline}
+.kskl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px;margin-top:8px}
+.ksk{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--sunk);color:var(--ink);text-decoration:none;font-size:.92rem;line-height:1.35}.ksk span{flex:1;min-width:0}.ksk small{color:var(--muted);flex:none}.ksk:hover{border-color:var(--orange)}
+.kuisr{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin:14px 0 6px;padding:10px 14px;border:1px dashed var(--c);border-radius:9px;color:var(--ink);text-decoration:none}.kuisr span:nth-child(2){flex:1;min-width:160px;color:var(--muted);font-size:.9rem}.kuisr:hover{background:var(--accent-soft)}.kuisr.tt{border-style:solid}
+.kh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 28px;align-items:center}.kh small{font-size:.9rem;font-weight:400}.kh2 span{display:block;font-size:.85rem}
+@media (max-width:820px){.kh{grid-template-columns:minmax(0,1fr)}}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}.dots i{width:18px;height:6px;border-radius:3px;background:#3A3052}.dots .y{background:var(--ok)}.dots .n{background:var(--bad)}.dots .c{background:var(--orange)}
+.opt.sel{border-color:var(--orange);background:var(--accent-soft)}.isi{display:block;margin:12px 0}.isin{width:min(100%,220px);font-size:1.2rem;margin-top:6px}.pesan{min-height:1.6em}
+.hint{display:flex;gap:12px;padding:9px 12px;margin:8px 0;border-radius:8px;background:var(--warn-soft)}.hint>b{color:var(--orange);flex:none}.hint>span{min-width:0;overflow-x:auto}
+.corbox{margin-top:12px}.corbox canvas{width:100%;height:260px;display:block;margin:8px 0;border:1px solid var(--line);border-radius:9px;background:#120D1F;touch-action:none;cursor:crosshair}
+.putar{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}.steps li.kini{background:var(--accent-soft);border-radius:8px;box-shadow:-4px 0 0 var(--orange)}
+#toast{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;display:grid;gap:8px;max-width:min(320px,calc(100vw - 32px));pointer-events:none}#toast div{background:var(--surface);border:1px solid var(--orange);border-radius:10px;padding:10px 14px;box-shadow:0 8px 24px #0008}
+.bdg{opacity:.55}.bdg.on{opacity:1;border-color:var(--orange)}.bic{display:flex;align-items:flex-end;gap:4px;height:38px;margin-bottom:10px}.bic i{width:14px;background:#4A3F66;border-radius:3px 3px 0 0;height:34%}.bic i:nth-child(2){height:67%}.bic i:nth-child(3){height:100%}.bdg.on .bic i{background:linear-gradient(180deg,var(--orange),var(--purple))}
+.gsk label{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;padding:8px 0;border-bottom:1px dashed var(--line);cursor:pointer}.gsk small{flex-basis:100%;padding-left:26px}
+.gatur{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:10px 0 14px}.gatur label{display:grid;gap:4px;font-size:.9rem;color:var(--muted)}.gatur input,.gatur select{width:100%}
+.kdl{display:block;margin-top:12px}.kdl textarea{font:.8rem/1.4 monospace;word-break:break-all}
+.lap{margin-bottom:12px}.lap summary{cursor:pointer}.lapt th{min-width:92px;font-size:.78rem;vertical-align:bottom}.lapt th:first-child,.lapt td:first-child{min-width:130px}.sel1{background:var(--bad-soft)}.sel2{background:var(--warn-soft)}.sel3{background:var(--ok-soft)}.lnk{background:none;border:0;color:var(--accent);text-decoration:underline;cursor:pointer;padding:0;text-align:left}.jwr{border-bottom:1px solid var(--line);padding:6px 0}
 </style>
 
 </head><body>
@@ -402,6 +427,7 @@ textarea{width:100%;resize:vertical;margin-top:8px}
   <a class="brand" href="#peta"><b>Matematika Lab</b><span>SD–SMA</span></a>
   <nav class="nav" aria-label="Menu utama">
     <a href="#peta" data-v="peta">Peta</a>
+    <a href="#kuasa" data-v="kuasa">Penguasaan</a>
     <a href="#rencana" data-v="rencana">Rencana</a>
     <a href="#modul" data-v="modul">Modul</a>
     <a href="#lab" data-v="lab">Lab</a>
@@ -412,6 +438,7 @@ textarea{width:100%;resize:vertical;margin-top:8px}
     <a href="#rumus" data-v="rumus">Rumus</a>
     <a href="#cerita" data-v="cerita">Soal Cerita</a>
     <a href="#cbt" data-v="cbt">CBT</a>
+    <a href="#kelas" data-v="kelas">Kelas</a>
     <a href="#panduan" data-v="panduan">Panduan</a>
   </nav><button id="sndbtn" aria-label="Suara klik">🔊</button>
 </div></header>
@@ -3436,13 +3463,15 @@ const ERR={konsep:['Salah konsep','Balik dulu ke teorinya. Baca lagi konsepnya d
 /* ---- router ---- */
 const app=$('#app');
 let cleanup=null;
-const NAVOF={m:'modul',ulang:'modul',tes:'peta',rp:'cerita'};
+const NAVOF={latih:'kuasa',uji:'kuasa',lencana:'kuasa',tugas:'kelas',m:'modul',ulang:'modul',tes:'peta',rp:'cerita'};
 function route(){
+  putarHenti();
   if(cleanup){try{cleanup()}catch(e){}cleanup=null}
   document.body.classList.remove('cbt-on');
   const h=decodeURIComponent((location.hash||'#peta').slice(1)),k=h.indexOf('-'),base=k<0?h:h.slice(0,k),arg=k<0?'':h.slice(k+1);
   const V={peta:viewHome,modul:viewModules,m:viewModule,ulang:viewReview,tes:viewPlacement,lab:a=>a?viewLab(a):viewLabHub(),'3d':a=>a?view3D(a):view3DHub(),hitung:a=>a?viewHitungRun(a):viewHitung(),
-    tanya:viewTanya,latihan:a=>viewPractice(a||'all'),rumus:viewRumus,cbt:viewCBT,cerita:a=>a?viewCerita(a):viewCeritaList(),rencana:a=>a?viewRencanaSesi(+a):viewRencana(),panduan:viewPanduan};
+    tanya:viewTanya,latihan:a=>viewPractice(a||'all'),rumus:viewRumus,cbt:viewCBT,cerita:a=>a?viewCerita(a):viewCeritaList(),rencana:a=>a?viewRencanaSesi(+a):viewRencana(),panduan:viewPanduan,
+    kuasa:viewKuasa,latih:viewLatih,uji:viewUji,lencana:viewLencana,kelas:viewKelas,tugas:viewTugas};
   const nv=V[base]?(NAVOF[base]||base):'peta';
   $$('.nav a').forEach(a=>{if(a.dataset.v===nv){a.setAttribute('aria-current','page');const n=a.parentNode;n.scrollLeft=a.offsetLeft-n.offsetLeft-60}else a.removeAttribute('aria-current')});
   (V[base]||viewHome)(arg);window.scrollTo(0,0);
@@ -3472,9 +3501,9 @@ function qWidget(q,{num,onAnswer,again}={}){
 }
 /* rangkaian tes singkat: semua soal tampil, nilai di akhir */
 function quizRun(box,qs,{pass=70,done,title='Tes'}={}){
-  box.innerHTML='';let a=0,c=0;const bar=document.createElement('p');bar.className='mono';box.appendChild(bar);const up=()=>bar.textContent=`Terjawab ${a}/${qs.length} · benar ${c}`;up();
+  box.innerHTML='';let a=0,c=0;const res=[];const bar=document.createElement('p');bar.className='mono';box.appendChild(bar);const up=()=>bar.textContent=`Terjawab ${a}/${qs.length} · benar ${c}`;up();
   const g=document.createElement('div');g.className='grid';box.appendChild(g);
-  qs.forEach((q,i)=>g.appendChild(qWidget(q,{num:`Soal ${i+1}`,onAnswer:ok=>{a++;if(ok)c++;up();if(a===qs.length){const p=Math.round(100*c/qs.length),r=document.createElement('div');r.className='card';r.style.marginTop='12px';r.innerHTML=`<h3>${title}: ${p}% · <span class="${p>=pass?'okc':'noc'}">${p>=pass?'lulus':'belum lulus'}</span></h3><div class="qres"></div>`;box.appendChild(r);done&&done(p,p>=pass,$('.qres',r));r.scrollIntoView({block:'nearest'})}}})));
+  qs.forEach((q,i)=>g.appendChild(qWidget(q,{num:`Soal ${i+1}`,onAnswer:ok=>{a++;res.push([q,ok]);if(ok)c++;up();if(a===qs.length){const p=Math.round(100*c/qs.length),r=document.createElement('div');r.className='card';r.style.marginTop='12px';r.innerHTML=`<h3>${title}: ${p}% · <span class="${p>=pass?'okc':'noc'}">${p>=pass?'lulus':'belum lulus'}</span></h3><div class="qres"></div>`;box.appendChild(r);done&&done(p,p>=pass,$('.qres',r),res);r.scrollIntoView({block:'nearest'})}}})));
 }
 
 /* =================== PETA =================== */
@@ -3505,6 +3534,7 @@ function viewHome(){
       <p class="muted" style="font-size:.9rem">Runtunan: <b>${streak()} hari</b> mencapai target</p></div>
   </section>
   ${S.pindah?`<section class="section card" style="border-left:4px solid var(--r4)"><h2>Progres versi 1 sudah dipindahkan</h2><p>${S.pindah.up} tanda lulus, catatan kesalahan, dan soal yang salah mengikuti susunan 50 bab.${S.pindah.pecah.length?` ${S.pindah.pecah.length} materi lama dipecah menjadi beberapa bab, jadi bab hasil pecahannya perlu tes naik tangga lagi.`:''}${S.pindah.plan?' Rencana belajarmu dimulai ulang dari hari ini karena jumlah babnya berubah.':''}</p><button class="btn sm" id="pdok">Mengerti</button></section>`:''}
+  ${homeCard()}
   <div class="stats section">
     <div><span class="eyebrow">Anak tangga dinaiki</span><b>${up}/${CORE.length}</b></div>
     <div><span class="eyebrow">Soal dijawab</span><b>${idn(tot.n)}</b></div>
@@ -3551,7 +3581,7 @@ function viewModules(){
 /* contoh yang dibuka langkah demi langkah */
 function exCard(x,label){const c=document.createElement('div');c.className='card';c.innerHTML=`<p class="eyebrow">${label}</p><p class="qstem">${fmt(x.q)}</p><ol class="steps">${x.s.map(s=>`<li hidden><div>${fmt(s[0])}</div><div class="why"><b>Kenapa?</b> ${fmt(s[1])}</div></li>`).join('')}</ol><div class="mdf" hidden><b>Modifikasi.</b> ${fmt(x.m)}</div><div class="row" style="gap:8px"><button class="btn primary sm" data-n>Buka langkah 1</button><button class="btn sm" data-all>Buka semua</button></div>`;
   const li=$$('li',c);let n=0;const up=()=>{li.forEach((e,z)=>e.hidden=z>=n);$('.mdf',c).hidden=n<li.length;const b=$('[data-n]',c);b.textContent=n<li.length?`Buka langkah ${n+1}`:'Tutup lagi';$('[data-all]',c).hidden=n>=li.length};
-  $('[data-n]',c).onclick=()=>{n=n<li.length?n+1:0;up()};$('[data-all]',c).onclick=()=>{n=li.length;up()};return c}
+  $('[data-n]',c).onclick=()=>{n=n<li.length?n+1:0;up()};$('[data-all]',c).onclick=()=>{n=li.length;up()};pasangPutar(c,x,k=>{n=k;up()},()=>{n=0;up()});return c}
 function viewModule(arg){
   const [id,tab0]=arg.split('-');const m=MOD[id];if(!m){location.hash='modul';return}
   const i=MODS.indexOf(m),prev=m.th===8?null:MODS[i-1],next=m.th===8||i+1>=CORE.length?null:MODS[i+1],ls=labsOf(id),s3=s3of(id);
@@ -3564,7 +3594,7 @@ function viewModule(arg){
   <section class="section row" style="justify-content:space-between">${prev?`<a class="btn" href="#m-${prev.id}">← ${esc(prev.t)}</a>`:'<span></span>'}${next?`<a class="btn" href="#m-${next.id}">${esc(next.t)} →</a>`:'<span></span>'}</section>`;
   const body=$('#mbody');let lc=null;cleanup=()=>lc&&lc();
   const goBtn=(k,l)=>`<section class="section"><button class="btn primary" data-go="${k}">${l}</button></section>`;
-  const show=k=>{if(lc){lc();lc=null}if(!tabs.some(t=>t[0]===k))k='materi';$$('[data-mt]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mt===k));
+  const show=k=>{if(lc){lc();lc=null}if(!tabs.some(t=>t[0]===k))k='materi';putarHenti();$$('[data-mt]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mt===k));
     if(k==='materi'){S.read[id]=1;save();body.innerHTML=`<section class="grid g2" style="margin-top:6px"><div class="callout mn"><p class="eyebrow">Mulai dari sini</p><h3 style="margin-top:4px">${fmt(m.story[0])}</h3><p style="margin:.4em 0 0">${fmt(m.story[1])}</p></div><div class="card"><p class="eyebrow">Setelah modul ini kamu bisa</p><ul style="padding-left:1.1em;margin:.4em 0 0">${m.obj.map(t=>`<li>${fmt(t)}</li>`).join('')}</ul></div></section>
       <section class="section bridge prose"><p class="eyebrow">Kenapa materi ini penting</p><p>${fmt(m.vid)}</p>${KE[id].length?`<p class="muted">Dipakai lagi di: ${KE[id].map(t=>`<a href="#m-${t}">${esc(MOD[t].t)}</a>`).join(', ')}</p>`:''}</section>
       <section class="section prose">${wrapTbl(fmt(m.core))}</section>
@@ -3576,7 +3606,7 @@ function viewModule(arg){
     else if(k==='contoh'){body.innerHTML=`<p class="muted" style="max-width:68ch">Coba tebak langkah berikutnya sebelum membukanya. Yang penting bukan jawabannya, tetapi <b>kenapa</b> langkahnya begitu.</p><div class="grid" id="exs"></div>${goBtn('kerja','Lanjut ke tahap 3: kerjakan sendiri')}`;
       m.ex.forEach((x,j)=>$('#exs').appendChild(exCard(x,`Contoh ${j+1}`)))}
     else if(k==='kerja'){let lv=0;const paint=()=>{const qs=draw([id],5,lv?[lv]:null);const g=$('#mq');g.innerHTML='';let c=0,a=0;qs.sort((x,y)=>x.l-y.l).forEach((q,z)=>g.appendChild(qWidget(q,{num:`Soal ${z+1}`,again:true,onAnswer:ok=>{a++;if(ok)c++;$('#mqs').textContent=`Benar ${c} dari ${a}`}})));$('#mqs').textContent=''};
-      body.innerHTML=`<p class="muted" style="max-width:68ch">Kerjakan di kertas, baru pilih jawabannya. Angkanya dibuat baru setiap kali, jadi kamu bisa berlatih sampai lancar.</p><div class="row" style="justify-content:space-between"><div class="row" style="gap:6px">${[[0,'Campur'],[1,'Dasar'],[2,'Menengah'],[3,'Penalaran']].map(([v,l])=>`<button class="chip" data-lv="${v}" aria-pressed="${!v}">${l}</button>`).join('')}</div><button class="btn sm" id="mnew">5 soal baru</button></div><p class="mono" id="mqs" aria-live="polite"></p><div class="grid" id="mq"></div><section class="section row" style="gap:8px"><button class="btn primary" data-go="dalam">Lanjut ke pendalaman</button><button class="btn" data-go="naik">Langsung tes naik tangga</button></section>`;
+      body.innerHTML=`${skCard(id)}<h3 style="margin:20px 0 6px">Atau soal campuran satu bab</h3><p class="muted" style="max-width:68ch">Kerjakan di kertas, baru pilih jawabannya. Angkanya dibuat baru setiap kali, jadi kamu bisa berlatih sampai lancar.</p><div class="row" style="justify-content:space-between"><div class="row" style="gap:6px">${[[0,'Campur'],[1,'Dasar'],[2,'Menengah'],[3,'Penalaran']].map(([v,l])=>`<button class="chip" data-lv="${v}" aria-pressed="${!v}">${l}</button>`).join('')}</div><button class="btn sm" id="mnew">5 soal baru</button></div><p class="mono" id="mqs" aria-live="polite"></p><div class="grid" id="mq"></div><section class="section row" style="gap:8px"><button class="btn primary" data-go="dalam">Lanjut ke pendalaman</button><button class="btn" data-go="naik">Langsung tes naik tangga</button></section>`;
       $$('[data-lv]',body).forEach(b=>b.onclick=()=>{lv=+b.dataset.lv;$$('[data-lv]',body).forEach(x=>x.setAttribute('aria-pressed',x===b));paint()});$('#mnew').onclick=()=>{paint();window.scrollTo(0,0)};paint()}
     else if(k==='dalam'){body.innerHTML=`<p class="muted" style="max-width:68ch">Bagian ini menjawab "kenapa begitu" dan "apa hubungannya dengan bab lain". Baca setelah tiga tahap di atas terasa ringan. Tes naik tangga tidak bergantung pada bagian ini.</p><section class="section prose">${wrapTbl(fmt(m.deep))}</section><section class="section"><h2>Soal tantangan</h2><p class="muted">Kerjakan dulu di kertas paling sedikit 10 menit sebelum membuka langkahnya.</p><div id="tnt"></div></section>${goBtn('naik','Siap? Tes naik tangga')}`;$('#tnt').appendChild(exCard(m.tan,'Tantangan'))}
     else if(k==='lab'){body.innerHTML=`${ls.length>1?`<div class="tabs">${ls.map((l,j)=>`<button class="chip" data-lb="${j}" aria-pressed="${!j}">${esc(l.t)}</button>`).join('')}</div>`:''}<p class="muted" id="ld"></p><div id="lbox"></div>`;
@@ -3587,9 +3617,10 @@ function viewModule(arg){
       body.innerHTML=`<div class="grid g2"><div class="card"><h3>Tanda kamu boleh naik</h3><p class="muted">Jujur pada diri sendiri. Centang kalau memang sudah bisa.</p>${m.gate.map((g,j)=>`<label class="gate"><input type="checkbox" data-g="${j}" ${G[j]?'checked':''}><span>${fmt(g)}</span></label>`).join('')}</div>
       <div class="card"><h3>Tes 10 soal, lulus 80%</h3><p class="muted">Soalnya campuran dasar sampai penalaran dan tidak akan sama dengan latihanmu.${S.up[id]?` Nilai terbaikmu ${S.up[id].p}%.`:''}</p><button class="btn primary" id="ngo">${S.up[id]?'Tes lagi':'Mulai tes'}</button></div></div><div id="nbox" class="section"></div>`;
       $$('[data-g]',body).forEach(c=>c.onchange=()=>{G[c.dataset.g]=c.checked?1:0;save()});
-      $('#ngo').onclick=()=>{$('#ngo').hidden=true;quizRun($('#nbox'),draw([id],10).sort((a,b)=>a.l-b.l),{pass:80,title:'Tes naik tangga',done:(p,ok,r)=>{$('#ngo').hidden=false;$('#ngo').textContent='Tes lagi';
+      $('#ngo').onclick=()=>{$('#ngo').hidden=true;quizRun($('#nbox'),draw([id],10).sort((a,b)=>a.l-b.l),{pass:80,title:'Tes naik tangga',done:(p,ok,r,res)=>{const LL=nilaiUji(res);catat('Tes naik tangga: '+m.t,10,res.filter(x=>x[1]).length);$('#ngo').hidden=false;$('#ngo').textContent='Tes lagi';
         if(ok){const o=S.up[id];S.up[id]={p:Math.max(p,o?o.p:0),d:dISO()};if(!S.rev[id])S.rev[id]={n:0,next:addDay(REV[0])};save()}
         r.innerHTML=ok?`<p>Kamu naik satu anak tangga. Materi ini akan muncul lagi untuk diulang besok, lalu 3, 7, 14, dan 30 hari berikutnya.</p>${next?`<a class="btn primary" href="#m-${next.id}">Naik ke ${esc(next.t)}</a>`:'<a class="btn primary" href="#cbt">Sampai di puncak. Coba CBT</a>'}`:`<p>Belum sampai 80%. Lihat jenis kesalahanmu di atas, ulangi tahap yang sesuai, lalu coba lagi. Tidak ada batas percobaan.</p><button class="btn" id="nb1">Ulangi konsep</button> <button class="btn" id="nb3">Latihan lagi</button>`;
+        r.insertAdjacentHTML('beforeend',`<h3 style="margin-top:16px">Perubahan keterampilan</h3>${naikHTML(LL)}`);
         const b1=$('#nb1'),b3=$('#nb3');if(b1){b1.onclick=()=>{show('materi');window.scrollTo(0,0)};b3.onclick=()=>{show('kerja');window.scrollTo(0,0)}}}})}}
     $$('[data-go]',body).forEach(b=>b.onclick=()=>{show(b.dataset.go);window.scrollTo(0,0)})};
   $$('[data-mt]').forEach(b=>b.onclick=()=>show(b.dataset.mt));show(tab0||'materi');
@@ -3619,6 +3650,412 @@ function viewPractice(f){
     box.appendChild(qWidget(q,{num:`Soal ${i+1}`,onAnswer:ok=>{i++;if(ok)c++;st();const n=document.createElement('button');n.className='btn primary';n.style.marginTop='12px';n.textContent='Soal berikutnya →';n.onclick=show;box.appendChild(n);if(today()===S.goal){const p=document.createElement('p');p.className='callout hi';p.innerHTML='<b>Target hari ini tercapai.</b> Boleh berhenti di sini, atau lanjut kalau masih segar.';box.appendChild(p)}n.focus({preventScroll:true})}}))};
   show();
 }
+
+/* ====== KETERAMPILAN: tiap pola soal masuk tepat satu keterampilan ======
+   id bab -> baris "nama|nomor pola|petunjuk pertama". Urutan baris menjadi id (bab.urutan), jadi jangan diubah. */
+const _KT={
+bil:`Nilai tempat dan menguraikan bilangan|0,1,5,7|Tulis nama tempat setiap angka: satuan, puluhan, ratusan, ribuan, dan seterusnya.
+Mengurutkan, membulatkan, dan menaksir|2,3,4,6|Lihat angka di sebelah kanan tempat yang dibulatkan. Angka 5 ke atas menaikkan, di bawah 5 tidak.`,
+oper:`Tambah, kurang, kali, dan bagi|2,3,7,8|Tentukan dulu operasinya, lalu taksir kira-kira berapa hasilnya sebelum menghitung.
+Urutan operasi|0,4,5,10|Kerjakan kurung, lalu pangkat, lalu kali dan bagi dari kiri, terakhir tambah dan kurang dari kiri.
+Hitung cepat dengan sifat operasi|1,6,9|Cari bagian yang sama, pasangan yang menjadi 10 atau 100, atau pola yang berulang.`,
+fpb:`Bilangan prima dan faktorisasi|2,8,9,10|Coba bagi dengan bilangan prima dari yang terkecil: 2, 3, 5, 7.
+Mencari FPB dan KPK|0,1,6|Tulis faktorisasi prima kedua bilangan. FPB mengambil pangkat terkecil yang sama, KPK mengambil semua pangkat terbesar.
+FPB dan KPK dalam cerita|3,4,5,7|Kejadian yang bertemu lagi memakai KPK. Membagi rata menjadi kelompok sebanyak mungkin memakai FPB.`,
+pec:`Pecahan senilai dan mengurutkan|7,9|Kalikan atau bagi atas dan bawah dengan bilangan yang sama.
+Tambah dan kurang pecahan|0,1|Samakan penyebutnya dulu dengan KPK, baru jumlahkan pembilangnya.
+Kali, bagi, dan pecahan bertingkat|2,3,4,5|Ubah pecahan campuran ke pecahan biasa. Membagi berarti mengali dengan kebalikannya.
+Pecahan dalam cerita|6,8,10|Tandai pecahan itu diambil dari apa: dari seluruhnya atau dari sisanya.`,
+desimal:`Mengubah pecahan, desimal, dan persen|1,3,8|Persen berarti per seratus. Banyak angka di belakang koma menentukan penyebut 10, 100, atau 1.000.
+Operasi desimal|0,2,4|Luruskan koma untuk tambah dan kurang. Untuk kali dan bagi, hitung dulu tanpa koma lalu letakkan komanya.
+Persen dalam cerita|5,6,7|Tentukan mana nilai awal atau nilai utuhnya, karena persen selalu dihitung dari sana.`,
+banding:`Menyederhanakan dan membagi menurut rasio|0,1,2|Hitung nilai satu bagian dulu dari jumlah atau selisihnya.
+Senilai, berbalik nilai, dan skala|3,4,5|Tanya dulu: kalau yang satu bertambah, yang lain bertambah atau berkurang?
+Rasio gabungan dan bertingkat|6,7,8,9|Samakan bagian yang muncul di kedua perbandingan, atau hitung jumlah kerja seluruhnya.`,
+ukur:`Mengubah satuan|0,1,5,6|Hitung banyak tangga di antara kedua satuan. Satuan luas bernilai 100 per tangga, volume 1.000 per tangga.
+Kecepatan, jarak, dan waktu|2,3,4,7|Pakai jarak = kecepatan × waktu. Samakan satuannya sebelum menghitung.
+Debit dan soal gabungan|8,9|Tentukan perubahan bersihnya setiap satuan waktu, atau jarak seluruhnya yang harus ditempuh.`,
+sudut:`Pasangan sudut dan garis sejajar|0,4,5,6|Penyiku berjumlah 90°, pelurus 180°. Pada garis sejajar cari sudut yang sehadap atau sepihak.
+Sudut segitiga|1,2,8,10|Jumlah ketiga sudut segitiga selalu 180°.
+Segi banyak dan sudut jarum jam|3,7,9|Segi-n terbagi menjadi n − 2 segitiga. Jarum jam bergerak 0,5° setiap menit, jarum menit 6°.`,
+datar:`Sifat dan luas bangun dasar|0,3,4,7|Tinggi selalu tegak lurus alas. Sisi miring bukan tinggi.
+Keliling dan luas bersama|1,2,6|Tulis rumus keliling dan luasnya, lalu cari panjang yang belum diketahui.
+Bangun gabungan dan perbandingan luas|5,8,9|Pecah bangunnya menjadi beberapa bagian yang rumusnya kamu tahu.`,
+lingkar:`Keliling dan luas lingkaran|0,1,2,4|Periksa dulu yang diketahui jari-jari atau diameter.
+Busur, juring, dan sudut keliling|3,5,7|Bagian juring adalah sudut pusat dibagi 360°. Sudut keliling separuh sudut pusatnya.
+Tembereng dan daerah gabungan|6,8,9|Tulis daerah yang dicari sebagai selisih atau jumlah juring, segitiga, dan persegi.`,
+ruang:`Volume prisma, tabung, dan satuannya|0,2,6,8|Volume prisma dan tabung adalah luas alas kali tinggi.
+Kerucut, limas, dan bola|3,4,5,9|Limas dan kerucut bervolume sepertiga dari prisma atau tabung yang alas dan tingginya sama.
+Luas permukaan, unsur, dan diagonal|1,7,10,11|Bayangkan jaring-jaringnya, atau cari segitiga siku-siku yang memuat panjang yang dicari.`,
+stat:`Mean, median, dan modus|0,1,2,11|Urutkan datanya dulu untuk median. Untuk mean, jumlahkan lalu bagi banyak data.
+Rata-rata gabungan dan nilai baru|3,4,9|Ubah rata-rata menjadi jumlah: rata-rata × banyak data.
+Sebaran, diagram, dan memilih ukuran|5,6,7,8,10|Tentukan yang ditanya pusat data atau sebarannya.`,
+bulat:`Tambah dan kurang bilangan negatif|0,1,5,8|Bayangkan garis bilangan. Mengurangi negatif berarti maju.
+Kali, bagi, dan operasi campuran|2,3,4,6,7|Dua tanda yang sama hasilnya positif, dua tanda yang berbeda hasilnya negatif.
+Nilai mutlak|9|Nilai mutlak adalah jarak ke nol, jadi tidak pernah negatif.`,
+akar:`Sifat pangkat|0,1,2,10|Samakan bilangan pokoknya, lalu tambahkan atau kurangkan pangkatnya.
+Bentuk akar|3,4,5,7,9|Keluarkan faktor kuadrat terbesar dari dalam akar.
+Notasi ilmiah|6,8|Tulis satu angka bukan nol di depan koma, lalu hitung berapa tempat komanya bergeser.`,
+aljabar:`Menyederhanakan dan substitusi|0,1,2|Hanya suku dengan variabel dan pangkat yang sama yang bisa digabung.
+Perkalian suku dua dan bentuk istimewa|3,5,7,8,9|Ingat (a + b)² = a² + 2ab + b² dan (a − b)(a + b) = a² − b².
+Memfaktorkan dan pecahan aljabar|4,6|Cari dua bilangan yang jumlahnya koefisien tengah dan hasil kalinya konstanta.`,
+linear:`Persamaan satu variabel|0,1,2,9|Lakukan operasi yang sama di kedua ruas sampai variabelnya sendirian.
+Pertidaksamaan|3,4,6|Tandanya berbalik kalau kedua ruas dikali atau dibagi bilangan negatif.
+Model dari cerita|5,7,8,10|Misalkan yang ditanya sebagai x, lalu terjemahkan setiap kalimat menjadi persamaan.`,
+sosial:`Untung dan rugi|0,1,8,10|Persen untung dan rugi dihitung dari harga beli.
+Diskon, pajak, dan perubahan harga|2,3,4,7|Diskon kedua dihitung dari harga setelah diskon pertama.
+Bunga tunggal, cicilan, dan netto|5,6,9|Bunga tunggal selalu dihitung dari modal awal. Sesuaikan lamanya dalam tahun.`,
+venn:`Irisan, gabungan, dan himpunan bagian|0,1,8|Irisan berisi anggota yang ada di keduanya. Gabungan berisi semuanya tanpa diulang.
+Diagram Venn dua himpunan|2,3,4,7|Isi irisannya dulu, lalu bagian yang hanya satu himpunan.
+Tiga himpunan dan penalaran|5,6,9|Jumlahkan semua, kurangi irisan dua-dua, lalu tambahkan kembali irisan tiganya.`,
+relasi:`Titik dan bidang koordinat|0,1,7|Koordinat pertama arah mendatar, koordinat kedua arah tegak.
+Fungsi: domain, range, dan banyaknya|3,6,8|Pada fungsi, setiap masukan punya tepat satu hasil.
+Nilai fungsi|2,4,5,9|Ganti setiap x dengan masukannya, lengkap dengan kurung.`,
+garis:`Gradien|1,2,5|Gradien adalah perubahan y dibagi perubahan x.
+Menyusun persamaan garis|3,4,6,7|Cari gradiennya dulu, lalu masukkan satu titik ke y − y₁ = m(x − x₁).
+Pemakaian garis lurus|0,8,9,10|Dua titik cukup untuk menentukan garis. Cari perubahan tetapnya per satu satuan.`,
+spl:`Menyelesaikan SPLDV|0,1,6,7|Samakan koefisien salah satu variabel, lalu jumlahkan atau kurangkan kedua persamaan.
+Banyaknya penyelesaian|5|Bandingkan rasio koefisien x, y, dan konstantanya.
+SPLDV dalam cerita|2,3,4,8,9|Pilih dua hal yang belum diketahui sebagai variabel, lalu cari dua kalimat yang menjadi persamaan.`,
+kuadrat:`Memfaktorkan dan mencari akar|0,1,5,10|Buat salah satu ruas nol, lalu faktorkan. Salah satu faktornya harus nol.
+Diskriminan, jumlah, dan hasil kali akar|2,3,4,7,8,12|D = b² − 4ac, jumlah akar −b/a, hasil kali akar c/a.
+Grafik parabola|6,9,11|Sumbu simetrinya di x = −b/(2a). Puncaknya ada di sana.`,
+sebangun:`Syarat sebangun dan kongruen|2,3|Pasangkan sudut yang sama besar dulu, baru sisi yang seletak.
+Panjang sisi pada bangun bertumpuk|0,4,5,6,7,9|Gambar ulang kedua segitiga secara terpisah, lalu tulis perbandingan sisi seletaknya.
+Skala luas|1,8|Kalau sisi menjadi k kali, luasnya menjadi k² kali.`,
+pyth:`Mencari sisi dan tripel|0,2,4,6|Tentukan sisi miringnya dulu, yaitu sisi di depan sudut siku-siku.
+Jarak dan lintasan|3,7,9|Buat segitiga siku-siku dari selisih mendatar dan selisih tegak.
+Jenis segitiga dan soal lanjutan|1,5,8,10|Bandingkan kuadrat sisi terpanjang dengan jumlah kuadrat dua sisi lainnya.`,
+trans:`Bayangan titik|0,1,2,3,5,9|Bayangkan letak titiknya di gambar. Tanda koordinat memberi tahu apakah hasilmu masuk akal.
+Transformasi berurutan dan simetri|4,10,11|Kerjakan satu transformasi sampai selesai, baru yang berikutnya.
+Bayangan garis dan luas|6,7,8|Nyatakan x dan y lama dalam x′ dan y′, lalu masukkan ke persamaannya.`,
+peluang:`Peluang satu kejadian|2,4,5,8|Hitung banyak hasil yang diinginkan, lalu bagi dengan banyak semua hasil.
+Dadu, koin, dan ruang sampel|0,6,7,9|Daftar semua hasilnya dengan tabel atau diagram pohon.
+Komplemen dan frekuensi harapan|1,3|Peluang tidak terjadi adalah 1 dikurangi peluang terjadi. Frekuensi harapan adalah n × P.`,
+fungsi:`Nilai fungsi, domain, dan jenisnya|0,6,8,9|Untuk domain, pastikan isi akar tidak negatif dan penyebut tidak nol.
+Komposisi fungsi|1,2,5|Kerjakan fungsi yang paling dekat dengan x dulu.
+Fungsi invers|3,4,7|Tulis y = f(x), lalu nyatakan x dalam y.`,
+tidak:`Pertidaksamaan kuadrat dan rasional|0,1,3,8|Cari pembuat nol, letakkan di garis bilangan, lalu uji tanda setiap selang.
+Nilai mutlak|2,6,7|Nilai mutlak kurang dari a berarti di antara −a dan a. Lebih dari a berarti di luarnya.
+Definit, akar, dan nilai ekstrem|4,5,9,10|Periksa syaratnya dulu: diskriminan, isi akar, atau kapan kesamaannya tercapai.`,
+eks:`Persamaan dan pertidaksamaan eksponen|0,5,7|Ubah kedua ruas ke bilangan pokok yang sama.
+Sifat logaritma|1,2,3,4,8,10|Jumlah log menjadi log hasil kali, selisih log menjadi log hasil bagi.
+Pertumbuhan dan peluruhan|6,9|Tentukan faktor pengali setiap periode dan banyak periodenya.`,
+baris:`Barisan dan deret aritmatika|0,2,3,6,9,10|Uₙ = a + (n − 1)b dan Sₙ = n/2 (a + Uₙ).
+Barisan dan deret geometri|1,4,7|Uₙ = a·rⁿ⁻¹. Tentukan rasionya dulu.
+Deret tak hingga dan pola lain|5,8,11,12|Tulis beberapa suku pertama dan cari apa yang tetap atau saling menghapus.`,
+uang:`Bunga majemuk dan nilai tunai|0,1,6,7|Modal akhir = M(1 + i)ⁿ. Sesuaikan i dan n dengan periode pembayarannya.
+Anuitas|4,5,8|Anuitas = angsuran pokok + bunga. Bunga dihitung dari sisa pinjaman.
+Penyusutan|2,3|Garis lurus menyusut dengan jumlah tetap, saldo menurun dengan persentase tetap.`,
+optim:`Sistem tiga variabel dan linear-kuadrat|0,5,7|Hilangkan satu variabel dulu sampai tersisa sistem yang lebih kecil.
+Daerah penyelesaian dan model|1,2,4|Uji satu titik, misalnya (0, 0), untuk mengetahui sisi yang memenuhi.
+Nilai optimum|3,6|Nilai optimum ada di titik pojok. Hitung fungsi tujuan di setiap pojok.`,
+matriks:`Operasi matriks|1,2,6,8|Pada perkalian, baris matriks kiri dikalikan dengan kolom matriks kanan.
+Determinan|0,5,9,10|Untuk 2×2, determinannya ad − bc.
+Invers dan sistem persamaan|3,4,7,11|Matriks punya invers hanya kalau determinannya tidak nol.`,
+trig:`Perbandingan trigonometri segitiga siku-siku|0,1,6|Sin = depan/miring, cos = samping/miring, tan = depan/samping.
+Sudut berapa pun, persamaan, dan grafik|2,3,9,10,11,13|Tentukan kuadrannya untuk tanda, lalu sudut acuannya untuk nilainya.
+Aturan sinus, cosinus, dan identitas|4,5,7,8,12,14|Dua sisi dan sudut apit memakai aturan cosinus. Sisi dan sudut di depannya memakai aturan sinus.`,
+vektor:`Operasi dan panjang vektor|0,1,2,8|Vektor AB = B − A. Panjangnya akar dari jumlah kuadrat komponennya.
+Perkalian titik dan sudut|3,4,5,6|a·b = |a||b| cos θ. Tegak lurus berarti hasil kali titiknya nol.
+Titik bagi dan segaris|7,9|Titik segaris berarti vektornya saling berkelipatan.`,
+tmat:`Matriks transformasi|1,5|Kolom pertama adalah bayangan (1, 0), kolom kedua bayangan (0, 1).
+Komposisi transformasi|3,4|Transformasi yang dikerjakan pertama ditulis paling kanan.
+Bayangan titik, garis, dan luas|0,2,6,7|Luas bayangan adalah luas semula dikali nilai mutlak determinannya.`,
+poli:`Membagi polinomial|1,3|Tulis koefisien semua pangkat, termasuk yang nol, sebelum memakai Horner.
+Teorema sisa dan faktor|0,2,4,7,8|Sisa pembagian oleh x − a adalah P(a). Kalau P(a) = 0, x − a adalah faktornya.
+Akar dan rumus Vieta|5,6|Jumlah akar −b/a, jumlah hasil kali dua-dua c/a, hasil kali semuanya −d/a.`,
+konik:`Lingkaran|0,1,7|Ubah ke bentuk (x − a)² + (y − b)² = r² dengan melengkapkan kuadrat.
+Garis singgung lingkaran|6,8,9|Jarak pusat ke garis singgung sama dengan jari-jari.
+Parabola, elips, dan hiperbola|2,3,4,5|Perhatikan tanda di depan x² dan y² untuk mengenali kurvanya.`,
+dim3:`Diagonal dan kedudukan garis|0,1,2|Cari segitiga siku-siku yang memuat panjang itu, lalu pakai Pythagoras.
+Jarak titik, garis, dan bidang|3,4,7,8|Jarak selalu tegak lurus. Cari segitiga bantu yang memuat ruas tegaknya.
+Limas dan sudut garis dengan bidang|5,6|Proyeksikan titik ke bidangnya, lalu lihat segitiga siku-siku yang terbentuk.`,
+logika:`Nilai kebenaran dan ingkaran|1,2,3,6|Implikasi hanya salah kalau sebab benar dan akibat salah. Ingkaran "semua" adalah "ada yang tidak".
+Konvers, kontraposisi, dan kesimpulan|0,4,5,7|Kontraposisi membalik dan mengingkari keduanya, dan nilainya sama dengan implikasi semula.`,
+cacah:`Aturan perkalian dan faktorial|0,5,6|Buat satu kotak untuk setiap tempat, lalu isi banyak pilihannya.
+Permutasi dan susunan khusus|1,3,7,8|Kalau urutannya penting, pakai permutasi. Unsur yang sama dibagi dengan faktorialnya.
+Kombinasi dan pemakaiannya|2,4,9,10,11|Kalau urutannya tidak penting, pakai kombinasi.`,
+pmaj:`Kejadian gabungan dan saling lepas|1,2,4|P(A ∪ B) = P(A) + P(B) − P(A ∩ B).
+Kejadian bebas dan pengambilan bola|0,3,5,8|Kalau bolanya tidak dikembalikan, isi kotaknya berubah untuk pengambilan kedua.
+Peluang bersyarat|6,7,9,10|Persempit ruang sampelnya ke kejadian yang sudah diketahui.`,
+kelompok:`Tabel frekuensi dan kelas|0,1,6|Tepi bawah adalah batas bawah dikurangi setengah satuan. Kelas median memuat data ke-n/2.
+Rata-rata, median, dan modus kelompok|2,3,4|Pakai titik tengah untuk rata-rata, dan tepi bawah kelasnya untuk median dan modus.
+Ragam dan skor baku|5,7|Skor baku menghitung berapa simpangan baku jaraknya dari rata-rata.`,
+regresi:`Menafsirkan korelasi|0,7,8,9|Nilai r di antara −1 dan 1. Tandanya menunjukkan arah, besarnya menunjukkan kekuatan.
+Garis regresi dan perkiraan|1,2,3,4,5,6|Garis regresi selalu melewati titik rata-rata x dan rata-rata y.`,
+distri:`Distribusi dan nilai harapan|0,1,6,7|Jumlah semua peluang harus 1. Nilai harapan adalah jumlah nilai × peluang.
+Distribusi binomial|3,4,8|Peluang tepat k kali = C(n, k) pᵏ (1 − p)ⁿ⁻ᵏ.
+Distribusi normal|2,5|Ubah dulu ke skor z = (x − μ)/σ.`,
+limit:`Substitusi dan kekontinuan|0,10|Masukkan nilainya langsung dulu. Kalau hasilnya bukan 0/0, itulah limitnya.
+Bentuk 0/0|1,2,3,8,11|Faktorkan atau kalikan dengan sekawannya sampai pembuat nolnya bisa dicoret.
+Limit tak hingga dan trigonometri|4,5,6,7,9|Bandingkan pangkat tertinggi, atau pakai lim sin x / x = 1.`,
+turunan:`Aturan pangkat|0,1,2|Turunan xⁿ adalah n·xⁿ⁻¹. Tulis akar dan pecahan sebagai pangkat dulu.
+Aturan rantai, kali, dan bagi|3,4,6|Kenali bentuknya: fungsi di dalam fungsi, hasil kali, atau hasil bagi.
+Trigonometri, eksponen, dan implisit|5,7,8|Turunkan fungsi luarnya, lalu kalikan dengan turunan bagian dalamnya.`,
+apturun:`Garis singgung dan garis normal|0,8|Gradien garis singgung adalah f′ di titik itu. Gradien normal adalah kebalikan negatifnya.
+Naik, turun, dan titik ekstrem|1,5,6,7,9|Cari f′(x) = 0, lalu periksa tanda f′ di kiri dan kanannya.
+Optimasi dan laju|2,3,4,10,11|Nyatakan yang dicari sebagai fungsi satu variabel, lalu turunkan.`,
+integral:`Integral tak tentu|0,2,7|Naikkan pangkatnya satu, lalu bagi dengan pangkat baru. Jangan lupa C.
+Integral tentu dan sifatnya|1,4,5,9|Nilai integral tentu adalah F(atas) − F(bawah).
+Substitusi|3,6,8|Pilih u sebagai bagian dalam yang turunannya juga muncul.`,
+apint:`Luas daerah|0,1,4,5,6|Cari titik potongnya dulu sebagai batas, lalu integralkan kurva atas dikurangi kurva bawah.
+Volume benda putar|3,7,9|Volumenya π kali integral kuadrat jari-jarinya.
+Gerak dan nilai rata-rata|2,8,10|Integral kecepatan memberi perpindahan. Untuk jarak, pisahkan saat arahnya berbalik.`,
+flow:`Membaca dan melacak langkah|0,1,2,3|Buat tabel dengan satu kolom untuk setiap variabel, lalu isi baris demi baris.
+Perulangan dan polanya|4,5,6,7,8,9|Jalankan beberapa putaran pertama, lalu cari yang berubah dengan jumlah tetap.`};
+/* SK: daftar keterampilan; SKQ: pola -> keterampilan */
+const SK=[],SKM={},SKQ={};
+MODS.forEach(m=>_KT[m.id].split('\n').forEach((r,i)=>{const [n,p,h]=r.split('|');const s={id:m.id+'.'+i,t:m.id,n,g:p.split(',').map(Number),h};SK.push(s);SKM[s.id]=s;s.g.forEach(g=>SKQ[m.id+'.'+g]=s.id)}));
+const skOf=t=>SK.filter(s=>s.t===t);
+
+/* ====== PENGUASAAN: tingkat keterampilan, latihan, kuis, tes tahap, tantangan, poin, lencana ====== */
+const LV=['Belum mulai','Perlu latihan','Mulai paham','Mahir','Menguasai'];
+if(!S.sk){S.sk={};/* bab yang sudah lulus di versi lama dihitung "Mulai paham" */Object.keys(S.up).forEach(t=>MOD[t]&&skOf(t).forEach(s=>S.sk[s.id]=2));if(Object.keys(S.sk).length)S.skInfo=1;save()}
+S.poin=S.poin||0;S.wk=S.wk||{};S.bdg=S.bdg||{};S.log=S.log||[];
+const lvl=id=>S.sk[id]||0;
+const CSK=SK.filter(s=>MOD[s.t].th<8);
+const pctOf=L=>L.length?Math.round(100*L.filter(s=>lvl(s.id)>=3).length/L.length):0;
+const skTh=b=>SK.filter(s=>MOD[s.t].th===b);
+const monday=(d=new Date())=>{d=new Date(d);d.setDate(d.getDate()-((d.getDay()+6)%7));return dISO(d)};
+const wkNow=()=>S.wk[monday()]||(S.wk[monday()]={up:0,uji:0});
+function wkStreak(){let n=0;const d=new Date();if(!((S.wk[monday(d)]||{}).up))d.setDate(d.getDate()-7);while((S.wk[monday(d)]||{}).up){n++;d.setDate(d.getDate()-7)}return n}
+/* poin = usaha, bukan nilai */
+const levelOf=p=>{let n=1,b=0;while(p>=b+200*n){b+=200*n;n++}return{n,sisa:b+200*n-p,pct:Math.round(100*(p-b)/(200*n))}};
+function toast(h){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.appendChild(t)}const d=document.createElement('div');d.innerHTML=h;t.appendChild(d);setTimeout(()=>d.remove(),4200)}
+function addPoin(n){const a=levelOf(S.poin).n;S.poin+=n;const b=levelOf(S.poin).n;if(b>a)toast(`<b>Level ${b}</b><br>Usahamu terkumpul ${idn(S.poin)} poin.`)}
+const _recOld=record;
+record=function(q,ok){_recOld(q,ok);addPoin(ok?10:3);save();cekLencana()};
+const selesaiHari=()=>Object.values(S.day).filter(n=>n>=S.goal).length;
+const BDG=[
+ ['mulai','Pijakan pertama','Satu keterampilan mencapai Mahir',()=>SK.some(s=>lvl(s.id)>=3)],
+ ['m10','Sepuluh pijakan','10 keterampilan Mahir',()=>SK.filter(s=>lvl(s.id)>=3).length>=10],
+ ['m50','Setengah tangga','50 keterampilan Mahir',()=>SK.filter(s=>lvl(s.id)>=3).length>=50],
+ ['m100','Seratus pijakan','100 keterampilan Mahir',()=>SK.filter(s=>lvl(s.id)>=3).length>=100],
+ ['k5','Tahan uji','5 keterampilan Menguasai',()=>SK.filter(s=>lvl(s.id)>=4).length>=5],
+ ['k25','Mengakar','25 keterampilan Menguasai',()=>SK.filter(s=>lvl(s.id)>=4).length>=25],
+ ['bangkit','Bangkit lagi','Naik dari Perlu latihan sampai Mahir',()=>!!S.bangkit],
+ ['bersih','Bersih','Tes 9 soal atau lebih tanpa salah',()=>!!S.bersih],
+ ['s100','Seratus soal','Menjawab 100 soal',()=>Object.values(S.tq).reduce((a,x)=>a+x.n,0)>=100],
+ ['s1000','Seribu soal','Menjawab 1.000 soal',()=>Object.values(S.tq).reduce((a,x)=>a+x.n,0)>=1000],
+ ['h7','Tujuh hari','7 hari mencapai target harian',()=>selesaiHari()>=7],
+ ['w4','Empat minggu','4 minggu berturut-turut ada keterampilan yang naik ke Mahir',()=>wkStreak()>=4],
+ ['b1','Naik tangga','Lulus tes naik tangga satu bab',()=>Object.keys(S.up).length>=1],
+ ...TAHAP.map(b=>['t'+b.b,`Penakluk ${b.n}`,`Semua keterampilan ${b.t} Mahir`,()=>pctOf(skTh(b.b))===100]),
+ ['puncak','Puncak','Menyelesaikan Tantangan puncak',()=>!!S.puncak]];
+function cekLencana(){BDG.forEach(([k,n,,f])=>{if(!S.bdg[k]&&f()){S.bdg[k]=dISO();toast(`<b>Lencana baru: ${n}</b>`);save()}})}
+function setLv(id,v){const a=lvl(id);v=Math.max(1,Math.min(4,v));S.sk[id]=v;if(v===1)(S.jatuh=S.jatuh||{})[id]=1;
+  if(v>a&&v>1){addPoin(20*(v-a));if(v>=3&&a<3){wkNow().up++;if(S.jatuh&&S.jatuh[id]){S.bangkit=1;delete S.jatuh[id]}}}save();cekLencana();return[a,v]}
+/* tes campuran: semua benar naik satu tingkat, semua salah turun satu tingkat, campur tetap */
+function nilaiUji(res){const m={};res.forEach(([q,ok])=>{const k=SKQ[q.t+'.'+q.g];(m[k]=m[k]||[]).push(ok)});
+  return Object.entries(m).map(([k,r])=>{const a=lvl(k),b=r.every(Boolean)?Math.max(2,a+1):r.some(Boolean)?(a||2):Math.max(1,a-1);const [x,y]=setLv(k,b);return{k,a:x,b:y,c:r.filter(Boolean).length,n:r.length}})}
+const lvDot=(v,t)=>`<i class="lvd l${v}" title="${esc(t||LV[v])}"></i>`;
+/* dari Belum mulai ke Perlu latihan bukan kenaikan */
+const naikK=r=>r.b>r.a&&r.b>1;
+const naikHTML=L=>`<div class="blist naikl">${L.slice().sort((x,y)=>(y.b-y.a)-(x.b-x.a)).map(r=>`<a class="babr" href="#latih-${r.k}">${lvDot(r.b)}<span class="bt"><b>${esc(SKM[r.k].n)}</b><small>${esc(MOD[SKM[r.k].t].t)} · benar ${r.c} dari ${r.n}</small></span><span class="bs ${naikK(r)?'okc':r.b<r.a?'noc':''}">${naikK(r)?'▲ '+LV[r.b]:r.b<r.a?'▼ '+LV[r.b]:r.b>r.a?LV[r.b]:'tetap '+LV[r.b]}</span></a>`).join('')}</div>`;
+/* ambil soal untuk satu keterampilan; pola diputar */
+function drawSk(id,n,seed){const s=SKM[id],out=[],seen=new Set;let bag=[];const rnd=seed?RG(mkRng(seed)):null;for(let k=0;out.length<n&&k<n*8;k++){if(!bag.length)bag=rnd?rnd.sh(s.g):shuffle(s.g);const g=bag.pop(),q=seed?mkQ(s.t,g,seed.replace(/\W/g,'')+k):newQ(s.t,g);if(seen.has(q.q))continue;seen.add(q.q);out.push(q)}return out}
+
+/* ---- jawaban ketik ---- */
+const plain=o=>String(o).replace(/\$/g,'').replace(/\{,\}/g,',').replace(/\\%/g,'%').replace(/\^\\circ/g,'°').replace(/\\,/g,' ').trim();
+function bacaAngka(t){t=String(t).trim().replace(/−/g,'-').replace(/\s+/g,' ').replace(/^rp\.? ?/i,'').replace(/^(-?) ?rp\.? ?/i,'$1');let m;
+  const num=x=>{x=x.replace(/ /g,'');if(!/^-?[\d.,]+$/.test(x)||!/\d/.test(x))return NaN;if(x.includes(','))return(x.match(/,/g).length>1)?NaN:+x.replace(/\./g,'').replace(',','.');if(/^-?[1-9]\d{0,2}(\.\d{3})+$/.test(x))return+x.replace(/\./g,'');return+x};
+  if(m=t.match(/^(-?)(\d+) (\d+) ?\/ ?(\d+)$/))return(m[1]?-1:1)*(+m[2]+m[3]/m[4]);
+  if(m=t.match(/^(-?[\d.,]+) ?\/ ?(-?[\d.,]+)$/))return num(m[1])/num(m[2]);return num(t)}
+const NOISI=/^(Di antara|Bilangan yang habis dibagi|Yang merupakan|Taksiran)/;
+/* bisa diketik kalau jawabannya satu angka; hasil: {v, satuan, dp, pec} */
+function isian(q){const I=_isian(q);if(I){I.x=q.o.slice(1).map(o=>_isian({q:'',o:[o]})).filter(Boolean).map(z=>z.v);I.lg=I.dp>=2||/approx|≈|bulat/.test(q.e+q.q)}return I}
+function _isian(q){if(NOISI.test(q.q))return null;const p=plain(q.o[0]);let m=p.match(/^(-?)\\d?frac\{?(\d+)\}?\{?(\d+)\}?$/);if(m)return{v:(m[1]?-1:1)*m[2]/m[3],u:'',pec:/^Bentuk pecahan/.test(q.q)};
+  m=p.match(/^(-?)(Rp)?([\d.]+(?:,\d+)?)( ?(?:[%°]|[A-Za-z°][A-Za-z°\/ ]*[²³]?))?$/);if(!m)return null;const v=bacaAngka(m[1]+m[3]);if(!Number.isFinite(v))return null;return{v,u:(m[4]||'').trim(),rp:!!m[2],dp:(m[3].split(',')[1]||'').length}}
+const cekIsian=(I,t)=>{t=String(t).trim();if(I.u&&t.toLowerCase().endsWith(I.u.toLowerCase()))t=t.slice(0,-I.u.length);const x=bacaAngka(t);if(!Number.isFinite(x))return null;if(I.pec&&!t.includes('/'))return false;const e=1e-6*Math.max(1,Math.abs(I.v));if(Math.abs(x-I.v)<=e)return true;if(I.pec!==undefined&&!t.includes('/')&&Math.abs(x-I.v)<.006&&!I.x.some(v=>Math.abs(x-v)<=e))return'pec';if(!I.lg||!I.dp||I.x.some(v=>Math.abs(x-v)<=e))return false;/* kunci hasil pembulatan: jawaban yang lebih teliti diterima */return Math.abs(x-I.v)<=.5001*10**-I.dp};
+
+/* ---- petunjuk bertahap ---- */
+function petunjuk(q){const s=SKM[SKQ[q.t+'.'+q.g]],e=String(q.e);const P=[esc(s.h)];
+  if(/</.test(e))return P.concat(e);const keep=[];const t=e.replace(/\$[^$]*\$|\([^()]*\)/g,m=>{keep.push(m);return'\u0001'+(keep.length-1)+'\u0002'});
+  const back=x=>{let y=x,k=0;while(/\u0001/.test(y)&&k++<4)y=y.replace(/\u0001(\d+)\u0002/g,(m,i)=>keep[i]);return y};
+  return P.concat(t.split(/(?<=[.!?])\s+(?=[A-Z\u0001"])/).map(back).filter(x=>x.trim()))}
+
+/* ---- coretan ---- */
+function coretan(host){const w=document.createElement('div');w.className='corbox';w.innerHTML=`<button class="btn sm" data-ct aria-expanded="false">✎ Coretan</button><div hidden><canvas height="260" aria-label="Kertas coretan"></canvas><div class="row" style="gap:6px"><button class="btn sm" data-cu>Urungkan</button><button class="btn sm" data-ch>Hapus</button></div></div>`;host.appendChild(w);
+  const box=w.children[1],cv=$('canvas',w),st=[];let cur=null;const paint=()=>{const d=devicePixelRatio||1,W=cv.clientWidth,H=260;if(cv.width!==W*d){cv.width=W*d;cv.height=H*d}const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,W,H);x.strokeStyle='#FFD23F';x.lineWidth=2.2;x.lineCap=x.lineJoin='round';st.forEach(l=>{x.beginPath();l.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));if(l.length===1)x.lineTo(l[0][0]+.1,l[0][1]);x.stroke()})};
+  const pt=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+  cv.onpointerdown=e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);st.push(cur=[pt(e)]);paint()};cv.onpointermove=e=>{if(cur){cur.push(pt(e));paint()}};cv.onpointerup=cv.onpointercancel=()=>cur=null;
+  $('[data-ct]',w).onclick=e=>{box.hidden=!box.hidden;e.target.setAttribute('aria-expanded',!box.hidden);if(!box.hidden)paint()};$('[data-cu]',w).onclick=()=>{st.pop();paint()};$('[data-ch]',w).onclick=()=>{st.length=0;paint()}}
+
+/* ---- kartu soal dengan tombol Periksa ----
+   latih: boleh mencoba lagi dan membuka petunjuk; uji: satu kali periksa, tanpa petunjuk */
+function periksa(q,{latih,ketik,num,hint=latih,onDone}){
+  const el=document.createElement('div');el.className='qcard';const I=ketik?isian(q):null,ord=shuffle(q.o.map((_,i)=>i)),P=petunjuk(q);let pick=null,salah=0,hn=0,done=false;
+  el.innerHTML=`<div class="row" style="justify-content:space-between"><span class="eyebrow">${esc(num)} · ${esc(MOD[q.t].t)}</span><span class="tag ${q.l===3?'c34':''}">${LVN[q.l]}</span></div><p class="qstem">${fmt(q.q)}</p>
+  ${I?`<label class="isi"><span class="muted">Ketik jawabanmu${I.pec!==undefined?' sebagai pecahan, misalnya 3/4':I.dp>1?`, sampai ${I.dp} angka di belakang koma`:''}</span><span class="row" style="gap:8px;flex-wrap:nowrap">${I.rp?'<b>Rp</b>':''}<input type="text" class="isin" autocomplete="off" inputmode="text">${I.u?`<b>${esc(I.u)}</b>`:''}</span></label>`:`<div class="opts" role="group" aria-label="Pilihan jawaban">${ord.map((oi,k)=>`<button class="opt" data-o="${oi}" aria-pressed="false"><span class="k">${LET[k]}</span><span>${fmt(q.o[oi])}</span></button>`).join('')}</div>`}
+  <p class="pesan" aria-live="polite"></p><div class="hints"></div><div class="row pbtn" style="gap:8px"><button class="btn primary" data-p disabled>Periksa</button>${hint?`<button class="btn" data-h>Petunjuk (0/${P.length})</button>`:''}</div>`;
+  const bp=$('[data-p]',el),bh=$('[data-h]',el),ms=$('.pesan',el),inp=$('.isin',el);
+  const fin=(ok,ans)=>{done=true;$$('.opt',el).forEach(x=>{x.disabled=true;if(+x.dataset.o===q.a)x.classList.add('correct')});if(inp)inp.disabled=true;
+    const murni=ok&&!salah&&!hn;record(q,murni);$('.pbtn',el).innerHTML='';
+    ms.innerHTML=ok?`<b class="okc">${murni?'Benar.':'Benar, dengan bantuan.'}</b>${murni?'':' Soal ini belum dihitung untuk tingkatmu. Coba yang berikutnya tanpa bantuan.'}`:`<b class="noc">Belum tepat.</b> Jawabannya ${fmt(q.o[0])}.`;
+    if(hn<P.length||!latih){const d=document.createElement('div');d.className='expl';d.innerHTML=fmt(q.e);$('.hints',el).replaceChildren(d)}
+    if(!murni&&(salah||!ok)){const b=document.createElement('div');b.className='errbox';b.innerHTML=`<p>Salahnya di mana?</p><div class="row" style="gap:6px">${Object.entries(ERR).map(([k,v])=>`<button class="chip" data-er="${k}" aria-pressed="false">${v[0]}</button>`).join('')}</div>`;el.appendChild(b);let lg=null;$$('[data-er]',b).forEach(c=>c.onclick=()=>{$$('[data-er]',b).forEach(x=>x.setAttribute('aria-pressed',x===c));if(lg)lg.k=c.dataset.er;else{S.err.push(lg={d:dISO(),t:q.t,q:q.id,k:c.dataset.er});if(S.err.length>400)S.err.shift()}save()})}
+    onDone(murni,ans)};
+  $$('.opt',el).forEach(b=>b.onclick=()=>{if(done||b.disabled)return;pick=+b.dataset.o;$$('.opt',el).forEach(x=>{x.classList.toggle('sel',x===b);x.setAttribute('aria-pressed',x===b)});bp.disabled=false});
+  if(inp){inp.oninput=()=>bp.disabled=!inp.value.trim();inp.onkeydown=e=>{if(e.key==='Enter'&&!bp.disabled&&!done){e.preventDefault();bp.click()}}}
+  bp.onclick=()=>{if(done)return;const ans=I?inp.value.trim():pick,ok=I?cekIsian(I,ans):pick===q.a;
+    if(ok==='pec'){ms.textContent='Nilainya mendekati. Tulis jawabannya sebagai pecahan, misalnya 3/4.';return}if(ok===null){ms.textContent='Tulis satu angka saja, misalnya 12, -3, 2,5, atau 3/4.';return}
+    if(ok){if(!I)$('.opt.sel',el).classList.add('correct');return fin(true,ans)}
+    if(!latih){if(!I)$('.opt.sel',el).classList.add('wrong');return fin(false,ans)}
+    salah++;if(!I){const b=$('.opt.sel',el);b.classList.remove('sel');b.classList.add('wrong');b.disabled=true;pick=null}else inp.select();bp.disabled=true;
+    ms.innerHTML=`<b class="noc">Belum tepat.</b> ${salah>1?'Buka petunjuk kalau perlu.':'Periksa langkahmu, lalu coba lagi.'}`;if(!I&&$$('.opt:not([disabled])',el).length===1)fin(false,ans)};
+  if(bh)bh.onclick=()=>{if(hn>=P.length)return;const d=document.createElement('div');d.className='hint';d.innerHTML=`<b>${hn+1}</b><span>${hn?fmt(P[hn]):fmt(P[0])}</span>`;$('.hints',el).appendChild(d);hn++;bh.textContent=`Petunjuk (${hn}/${P.length})`;if(hn>=P.length)bh.disabled=true};
+  coretan(el);return el}
+
+/* satu soal per layar */
+function jalan(box,qs,{latih,judul,mulai=[],onStep,onEnd,hint}){
+  const R=mulai.slice();const show=()=>{const i=R.length;if(i>=qs.length)return onEnd(R);
+    box.innerHTML=`<div class="dots" aria-label="Soal ${i+1} dari ${qs.length}">${qs.map((_,k)=>`<i class="${k<i?(R[k][1]?'y':'n'):k===i?'c':''}"></i>`).join('')}</div>`;
+    const w=periksa(qs[i],{latih,hint,ketik:i%2===1,num:`${judul} · soal ${i+1} dari ${qs.length}`,onDone:(ok,ans)=>{R.push([qs[i],ok,ans]);onStep&&onStep(R);const b=document.createElement('button');b.className='btn primary';b.style.marginTop='12px';b.textContent=R.length<qs.length?'Soal berikutnya →':'Lihat hasil';b.onclick=()=>{show();window.scrollTo(0,0)};box.appendChild(b);b.focus({preventScroll:true})}});box.appendChild(w)};show()}
+const catat=(j,n,c)=>{S.log.push({d:dISO(),j,n,c});if(S.log.length>150)S.log.shift();save()};
+
+/* =================== LATIHAN KETERAMPILAN =================== */
+function viewLatih(id){const s=SKM[id];if(!s){location.hash='kuasa';return}const m=MOD[s.t],L=skOf(s.t),i=L.indexOf(s);
+  app.innerHTML=`<p class="bc"><a href="#kuasa-${m.th}">Penguasaan</a> / <a href="#m-${m.id}">${esc(noT(m))}</a></p><h1 class="h1s">${esc(s.n)}</h1><p class="muted">${lvDot(lvl(id))} ${LV[lvl(id)]} · 4 soal. Semua benar tanpa bantuan berarti Mahir. Mau mengingat dulu? <a href="#m-${m.id}">Baca materinya</a> atau <a href="#m-${m.id}-contoh">putar contohnya</a>.</p><div id="lb" class="section"></div>`;
+  const box=$('#lb');jalan(box,drawSk(id,4),{latih:true,judul:'Latihan',onEnd:R=>{const c=R.filter(r=>r[1]).length,a=lvl(id),v=c===4?Math.max(3,a):c===3?Math.max(2,a):a>=2?a:1;setLv(id,v);catat('Latihan: '+s.n,4,c);const nx=L[i+1]||null;
+    box.innerHTML=`<div class="card"><p class="eyebrow">Hasil latihan</p><h2>${c} dari 4 tanpa bantuan</h2><p>${lvDot(v)} <b>${LV[v]}</b>${v>a&&v>1?` <span class="okc">▲ naik dari ${LV[a]}</span>`:''}</p><p class="muted">${c===4?(v===4?'Tingkatmu sudah tertinggi.':'Untuk mencapai Menguasai, jawab lagi keterampilan ini dengan benar di kuis, tes, atau tantangan.'):c===3?'Tinggal satu soal lagi. Ulangi sekali untuk mencapai Mahir.':'Baca lagi penjelasannya atau putar contohnya, lalu ulangi. Tidak ada batas percobaan.'}</p><div class="row"><button class="btn ${c<4?'primary':''}" id="lu">Ulangi dengan soal baru</button>${nx?`<a class="btn ${c===4?'primary':''}" href="#latih-${nx.id}">Berikutnya: ${esc(nx.n)}</a>`:`<a class="btn ${c===4?'primary':''}" href="#m-${m.id}-naik">Tes naik tangga ${esc(m.t)}</a>`}<a class="btn" href="#kuasa-${m.th}">Kembali ke penguasaan</a></div></div>`;$('#lu').onclick=()=>viewLatih(id)}})}
+
+/* =================== KUIS, TES TAHAP, TANTANGAN =================== */
+/* kuis: satu untuk tiap dua atau tiga bab */
+const kuisOf=b=>{const M=modsOf(b),n=Math.ceil(M.length/3),o=[];let i=0;for(let k=0;k<n;k++){const z=Math.ceil((M.length-i)/(n-k));o.push(M.slice(i,i+z));i+=z}return o};
+const JAM12=12*3600e3;
+const tanBuka=()=>SK.filter(s=>lvl(s.id)>=2).length>=3&&SK.some(s=>lvl(s.id)>=3);
+const tanTunggu=()=>Math.max(0,(S.tanT||0)+JAM12-Date.now());
+function ujiDef(k){let m;if(k==='puncak')return{j:'Tantangan puncak',s:'30 soal dari 30 keterampilan di seluruh tangga.',q:()=>shuffle(CSK).slice(0,30).map(s=>drawSk(s.id,1)[0]),b:'#kuasa'};
+  if(k==='tantangan')return{j:'Tantangan penguasaan',s:'6 soal dari 3 keterampilan, 2 soal per keterampilan. Dua benar naik satu tingkat, dua salah turun satu tingkat, satu benar tetap.',b:'#kuasa',q:()=>{const L=shuffle(SK.filter(s=>lvl(s.id)>=2)).sort((a,b)=>lvl(a.id)-lvl(b.id));const A=L.filter(s=>lvl(s.id)<4),pick=(A.length>=3?shuffle(A.slice(0,12)):A.concat(L.filter(s=>lvl(s.id)===4))).slice(0,3);return shuffle(pick.flatMap(s=>drawSk(s.id,2)))}};
+  if(m=k.match(/^t([1-7])$/)){const b=+m[1],L=skTh(b);return{j:`Tes ${TH(b).n}: ${TH(b).t}`,s:`${Math.min(30,Math.max(L.length,12))} soal, mencakup ${L.length>30?'30 dari '+L.length:'semua'} keterampilan di tahap ini.`,b:'#kuasa-'+b,q:()=>{const A=shuffle(L).slice(0,30);const o=A.map(s=>drawSk(s.id,1)[0]);for(let i=0;o.length<12;i++)o.push(drawSk(A[i%A.length].id,1)[0]);return shuffle(o)}}}
+  if(m=k.match(/^k([1-7])\.(\d+)$/)){const b=+m[1],K=kuisOf(b)[+m[2]-1];if(!K)return null;const L=K.flatMap(x=>skOf(x.id));return{j:`Kuis ${m[2]} · ${TH(b).n}`,s:`${L.length} soal dari ${K.map(x=>x.t).join(', ')}.`,b:'#kuasa-'+b,q:()=>shuffle(L.map(s=>drawSk(s.id,1)[0]))}}
+  return null}
+function viewUji(k){const D=ujiDef(k);if(!D){location.hash='kuasa';return}const tan=k==='tantangan';
+  let U=S.uji&&S.uji.k===k?S.uji:null;if(U&&tan&&Date.now()-U.t>JAM12){delete S.uji;save();U=null}
+  if(tan&&!U&&(!tanBuka()||tanTunggu())){app.innerHTML=`<p class="bc"><a href="#kuasa">Penguasaan</a></p><h1 class="h1s">Tantangan penguasaan</h1><div class="card section"><p>${!tanBuka()?'Tantangan terbuka setelah 3 keterampilan Mulai paham dan 1 di antaranya Mahir.':`Tantangan berikutnya terbuka ${Math.ceil(tanTunggu()/3600e3)} jam lagi. Jeda ini disengaja, supaya yang diuji adalah ingatanmu.`}</p><a class="btn primary" href="#kuasa">Latih keterampilan dulu</a></div>`;return}
+  app.innerHTML=`<p class="bc"><a href="${D.b}">Penguasaan</a></p><h1 class="h1s">${esc(D.j)}</h1><p class="muted" style="max-width:66ch">${esc(D.s)}</p><div id="ub" class="section"><div class="card"><p>Tanpa petunjuk, satu kali periksa per soal. Siapkan kertas coretan. Jawabanmu tersimpan, jadi boleh dilanjutkan nanti.${S.uji&&S.uji.k!==k?` <b>Tes lain yang belum selesai akan ditutup kalau kamu mulai yang ini.</b>`:''}</p><div class="row">${U?`<button class="btn primary" id="uj">Lanjutkan dari soal ${U.r.length+1}</button><button class="btn" id="ur">Mulai ulang</button>`:'<button class="btn primary" id="uj">Mulai</button>'}</div></div></div>`;
+  const run=()=>{const box=$('#ub');const qs=U.q.map(qById);jalan(box,qs,{judul:tan?'Tantangan':'Tes',mulai:U.r.map(([ok,a],i)=>[qs[i],ok,a]),onStep:R=>{U.r=R.map(r=>[r[1],r[2]]);S.uji=U;save()},onEnd:R=>{const c=R.filter(r=>r[1]).length,n=R.length,L=nilaiUji(R),p=Math.round(100*c/n);delete S.uji;wkNow().uji++;if(c===n&&n>=9)S.bersih=1;if(k==='puncak')S.puncak=1;(S.ujiR=S.ujiR||{})[k]={p:Math.max(p,(S.ujiR[k]||{}).p||0),d:dISO()};catat(D.j,n,c);cekLencana();
+      const lem=L.filter(r=>r.b<3).sort((a,b)=>a.b-b.b).slice(0,3);
+      box.innerHTML=`<div class="card"><p class="eyebrow">Hasil</p><h2>${c} dari ${n} benar · ${p}%</h2><p>${L.filter(naikK).length} keterampilan naik, ${L.filter(r=>r.b<r.a).length} turun, ${L.filter(r=>r.b>=r.a&&!naikK(r)).length} tetap atau baru mulai.</p>${lem.length?`<p class="muted">Yang sebaiknya dilatih dulu:</p><div class="row">${lem.map((r,i)=>`<a class="btn ${i?'':'primary'}" href="#latih-${r.k}">${esc(SKM[r.k].n)}</a>`).join('')}</div>`:'<p>Semua keterampilan di tes ini sudah Mahir atau Menguasai.</p>'}</div>${naikHTML(L)}<p style="margin-top:14px"><a class="btn" href="${D.b}">Kembali ke penguasaan</a></p>`}})};
+  const baru=()=>{U={k,t:Date.now(),q:D.q().map(q=>q.id),r:[]};if(tan)S.tanT=Date.now();S.uji=U;save();run()};
+  $('#uj').onclick=()=>U?run():baru();const ur=$('#ur');if(ur){if(tan)ur.hidden=true;ur.onclick=baru}}
+
+/* =================== HALAMAN PENGUASAAN =================== */
+/* saran: mulai dari bab aktif, dahulukan yang turun atau belum kuat dan prasyaratnya siap */
+function saran(n=3){const nx=nextMod(),c=nx?nx.th:7,o=[];const add=L=>L.forEach(s=>{if(o.length<n&&!o.includes(s)&&lvl(s.id)<3)o.push(s)});
+  add(SK.filter(s=>lvl(s.id)===1));add(SK.filter(s=>lvl(s.id)===2&&(S.read[s.t]||S.up[s.t])));if(nx){add(nx.pra.flatMap(skOf).filter(s=>S.read[s.t]));add(skOf(nx.id))}add(CSK.filter(s=>MOD[s.t].th>=c));add(CSK);return o}
+const misi=()=>{const w=wkNow(),d0=monday(),hr=Object.entries(S.day).filter(([d,n])=>d>=d0&&n>=S.goal).length;return[['Naikkan 3 keterampilan ke Mahir',Math.min(3,w.up),3],['Capai target harian 4 hari',Math.min(4,hr),4],['Selesaikan 1 kuis, tes, atau tantangan',Math.min(1,w.uji),1]]};
+function viewKuasa(a){const all=pctOf(CSK),lv=levelOf(S.poin),nx=nextMod(),b0=/^[1-8]$/.test(a)?+a:(nx?nx.th:7),cnt=LV.map((_,i)=>CSK.filter(s=>lvl(s.id)===i).length),sr=saran(),tt=tanTunggu(),bd=BDG.filter(b=>S.bdg[b[0]]).length;
+  app.innerHTML=`<p class="eyebrow">${SK.length} keterampilan · 51 bab</p><h1>Penguasaan</h1><p class="lead muted" style="max-width:66ch">Setiap bab dipecah menjadi beberapa keterampilan. Tingkatnya naik lewat latihan dan tes, dan bisa turun kalau kamu lupa.</p>
+  ${S.skInfo?`<div class="card section" style="border-left:4px solid var(--r4)"><p style="margin:0">Bab yang sudah kamu luluskan sebelumnya dimulai dari tingkat <b>Mulai paham</b>. Satu latihan atau tes cukup untuk menaikkannya. <button class="btn sm" id="ski">Mengerti</button></p></div>`:''}
+  <div class="grid g2 section"><div class="card"><p class="eyebrow">Penguasaan seluruh tangga</p><div class="kpct">${all}%</div><div class="lvbar" aria-hidden="true">${[4,3,2,1,0].map(i=>cnt[i]?`<i class="l${i}" style="flex:${cnt[i]}"></i>`:'').join('')}</div><p class="lvleg">${[4,3,2,1,0].map(i=>`<span>${lvDot(i)} ${LV[i]} ${cnt[i]}</span>`).join('')}</p><p class="note">Persentasenya menghitung keterampilan yang Mahir atau Menguasai.</p></div>
+  <div class="card"><p class="eyebrow">Usahamu</p><p style="margin:.2em 0"><b class="big">Level ${lv.n}</b> · ${idn(S.poin)} poin</p><div class="bar"><i style="width:${lv.pct}%"></i></div><p class="note">${idn(lv.sisa)} poin lagi ke level ${lv.n+1}. Poin mengukur usaha, bukan kemampuan.</p><p>Runtunan mingguan: <b>${wkStreak()} minggu</b> · Lencana: <a href="#lencana">${bd} dari ${BDG.length}</a></p>
+    <p class="eyebrow" style="margin-top:14px">Misi minggu ini</p>${misi().map(([t,x,n])=>`<div class="misi"><span>${x>=n?'<b class="okc">✓</b> ':''}${t}</span><span class="mono">${x}/${n}</span></div>`).join('')}</div></div>
+  <section class="section card"><h2>Disarankan untukmu</h2>${S.uji&&ujiDef(S.uji.k)?`<p><a class="btn primary" href="#uji-${S.uji.k}">Lanjutkan ${esc(ujiDef(S.uji.k).j)}</a></p>`:''}<div class="blist">${sr.map(s=>`<a class="babr" href="#latih-${s.id}">${lvDot(lvl(s.id))}<span class="bt"><b>${esc(s.n)}</b><small>${esc(noT(MOD[s.t]))} · ${LV[lvl(s.id)]}</small></span><span class="bs"><span class="tag c34">Latih</span></span></a>`).join('')||'<p>Semua keterampilan sudah Mahir. Jaga dengan tantangan.</p>'}</div>
+    <div class="row" style="margin-top:12px"><a class="btn" href="#uji-tantangan">Tantangan penguasaan${!tanBuka()?' (belum terbuka)':tt?` (${Math.ceil(tt/3600e3)} jam lagi)`:''}</a><a class="btn" href="#uji-puncak">Tantangan puncak, 30 soal</a></div></section>
+  <section class="section"><h2>Peta keterampilan</h2><div class="row" style="gap:6px;margin-top:10px">${STG.map(b=>`<button class="chip" data-kt="${b.b}" aria-pressed="false">${b.n} <small>${pctOf(skTh(b.b))}%</small></button>`).join('')}</div><div id="ktb"></div></section>
+  ${S.log.length?`<section class="section card"><h2>Riwayat</h2><div class="tblwrap"><table class="tbl"><tr><th>Tanggal</th><th>Kegiatan</th><th>Benar</th></tr>${S.log.slice(-10).reverse().map(l=>`<tr><td class="mono">${l.d}</td><td>${esc(l.j)}</td><td class="mono">${l.c}/${l.n}</td></tr>`).join('')}</table></div></section>`:''}`;
+  const show=b=>{$$('[data-kt]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.kt===b));const ks=b<8?kuisOf(b):[modsOf(8)],R=S.ujiR||{};
+    $('#ktb').innerHTML=`<div class="card stpan" style="--c:${SCOL(b)}"><h3>${TH(b).n}: ${esc(TH(b).t)}</h3>${ks.map((K,i)=>K.map(m=>`<div class="kbab"><a class="kbt" href="#m-${m.id}">${esc(noT(m))}</a><div class="kskl">${skOf(m.id).map(s=>`<a class="ksk l${lvl(s.id)}" href="#latih-${s.id}">${lvDot(lvl(s.id))}<span>${esc(s.n)}</span><small>${LV[lvl(s.id)]}</small></a>`).join('')}</div></div>`).join('')+(b<8?`<a class="kuisr" href="#uji-k${b}.${i+1}"><b>Kuis ${i+1}</b><span>${esc(K.map(m=>m.t).join(', '))}</span><span class="mono">${R[`k${b}.${i+1}`]?R[`k${b}.${i+1}`].p+'%':'mulai'}</span></a>`:'')).join('')}${b<8?`<a class="kuisr tt" href="#uji-t${b}"><b>Tes ${TH(b).n}</b><span>Semua keterampilan tahap ini</span><span class="mono">${R['t'+b]?R['t'+b].p+'%':'mulai'}</span></a>`:''}</div>`};
+  $$('[data-kt]').forEach(x=>x.onclick=()=>show(+x.dataset.kt));show(b0);const sk=$('#ski');if(sk)sk.onclick=()=>{delete S.skInfo;save();viewKuasa(a)};
+  if(a)setTimeout(()=>{const e=$('#ktb');if(e)window.scrollTo(0,e.getBoundingClientRect().top+scrollY-130)},0)}
+function viewLencana(){app.innerHTML=`<p class="bc"><a href="#kuasa">Penguasaan</a></p><h1 class="h1s">Lencana</h1><p class="muted">Lencana menandai usaha dan pencapaian. Tidak ada yang memengaruhi nilaimu.</p><div class="grid g3 section">${BDG.map(([k,n,d])=>`<div class="card bdg ${S.bdg[k]?'on':''}"><span class="bic" aria-hidden="true"><i></i><i></i><i></i></span><h3>${n}</h3><p class="muted">${d}</p><p class="note">${S.bdg[k]?'Diraih '+S.bdg[k]:'Belum diraih'}</p></div>`).join('')}</div>`}
+
+/* kartu keterampilan di halaman bab dan di Peta */
+const skCard=id=>`<div class="card" style="margin-bottom:14px"><h3>Latih per keterampilan</h3><p class="muted">Empat soal sekali jalan, dengan petunjuk bertahap. Tingkatmu dicatat di <a href="#kuasa-${MOD[id].th}">Penguasaan</a>.</p><div class="kskl">${skOf(id).map(s=>`<a class="ksk l${lvl(s.id)}" href="#latih-${s.id}">${lvDot(lvl(s.id))}<span>${esc(s.n)}</span><small>${LV[lvl(s.id)]}</small></a>`).join('')}</div></div>`;
+const homeCard=()=>{const s=saran(1)[0];return`<section class="section card kh"><div><p class="eyebrow">Penguasaan</p><h2 style="margin:0">${pctOf(CSK)}% <small class="muted">dari ${CSK.length} keterampilan</small></h2></div><div class="kh2">${s?`<span class="muted">Disarankan sekarang</span><b>${esc(s.n)}</b>`:'<b>Semua keterampilan sudah Mahir</b>'}</div><div class="row">${s?`<a class="btn primary" href="#latih-${s.id}">Latih 4 soal</a>`:''}<a class="btn" href="#kuasa">Buka penguasaan</a></div></section>`};
+
+/* ====== PUTAR PENJELASAN: contoh dibuka langkah demi langkah, dibacakan kalau ada suara Indonesia ====== */
+const lisan=s=>{let t=String(s).replace(/<[^>]+>/g,' ').replace(/\$\$?([\s\S]+?)\$\$?/g,(m,x)=>{let y=x;
+    y=y.replace(/\{,\}/g,',').replace(/(\d)\s*(\\[dt]?frac)/g,'$1, $2').replace(/\\(?:left|right|displaystyle|limits|!|,|;|:|quad|qquad)(?![a-z])/g,' ').replace(/\\(?:d|t)?frac *(\d) *(\d)/g,' $1 per $2 ');
+    y=y.replace(/\\(int|sum)(?:\\limits)?_(\{[^{}]*\}|\w)\^(\{[^{}]*\}|\w)/g,(m,a,b,c)=>` ${a==='int'?'integral':'jumlah'} dari ${b.replace(/[{}]/g,'')} sampai ${c.replace(/[{}]/g,'')} `);
+    for(let k=0;k<5;k++)y=y.replace(/\\(?:d|t)?frac *(\d|\w)\{([^{}]*)\}/g,' $1 per $2 ').replace(/\\(?:d|t)?frac\{([^{}]*)\} *(\d|\w)/g,' $1 per $2 ').replace(/\\(?:d|t)?frac\{([^{}]*)\}\{([^{}]*)\}/g,' $1 per $2 ').replace(/\\sqrt\[3\]\{([^{}]*)\}/g,' akar pangkat tiga dari $1 ').replace(/\\sqrt\{([^{}]*)\}/g,' akar $1 ').replace(/\\(?:vec|overrightarrow|text|mathrm|overline|bar|hat)\{([^{}]*)\}/g,' $1 ').replace(/\^\{?2\}?(?![\d])/g,' kuadrat ').replace(/\^\\circ|\^\{\\circ\}/g,' derajat ').replace(/\^\{([^{}]*)\}/g,' pangkat $1 ').replace(/_\{([^{}]*)\}/g,' $1 ');
+    y=y.replace(/\\begin\{[pv]?matrix\}([\s\S]*?)\\end\{[pv]?matrix\}/g,(m,z)=>' matriks '+z.replace(/&/g,', ').replace(/\\\\/g,'; ')+' ').replace(/\^(-?\w)/g,' pangkat $1 ').replace(/_(\w)/g,' $1 ');
+    const W=[['\\\\times',' kali '],['\\\\cdot',' kali '],['\\\\div',' dibagi '],['\\\\pm',' plus minus '],['\\\\(?:le|leq)(?![a-z])',' kurang dari atau sama dengan '],['\\\\(?:ge|geq)(?![a-z])',' lebih dari atau sama dengan '],['\\\\neq?(?![a-z])',' tidak sama dengan '],['\\\\approx',' kira-kira '],['\\\\pi',' pi '],['\\\\infty',' tak hingga '],['\\\\int',' integral '],['\\\\sum',' jumlah '],['\\\\lim',' limit '],['\\\\to(?![a-z])',' menuju '],['\\\\sin',' sinus '],['\\\\cos',' kosinus '],['\\\\tan',' tangen '],['\\\\log',' log '],['\\\\angle',' sudut '],['\\\\triangle',' segitiga '],['\\\\cap',' irisan '],['\\\\cup',' gabungan '],['\\\\Rightarrow',' maka '],['\\\\sim',' bukan '],['\\\\(?:dots|ldots|cdots)',' dan seterusnya '],['\\\\%',' persen '],['\\\\([a-zA-Z]+)',' $1 ']];
+    W.forEach(([a,b])=>y=y.replace(new RegExp(a,'g'),b));
+    return ' '+y.replace(/[{}\\]/g,' ').replace(/=/g,' sama dengan ').replace(/</g,' kurang dari ').replace(/>/g,' lebih dari ').replace(/\+/g,' tambah ').replace(/(^|[(=,]|;|dengan|kali|dari|per|pangkat|sampai|menuju)\s*-\s*/g,'$1 negatif ').replace(/[-−]/g,' kurang ').replace(/:/g,' dibagi ').replace(/'/g,' aksen ')+' '});
+  return t.replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim()};
+const suaraID=()=>{try{return speechSynthesis.getVoices().find(v=>/^id/i.test(v.lang))||null}catch(e){return null}};
+try{speechSynthesis.getVoices()}catch(e){}
+/* memasang pemutar pada kartu contoh; mengembalikan fungsi henti */
+let putarAktif=null;const putarHenti=()=>{if(putarAktif)putarAktif()};
+function pasangPutar(c,x,buka,tutup){const row=c.lastElementChild,b=document.createElement('button');b.className='btn sm';b.innerHTML='▶ Putar penjelasan';row.appendChild(b);
+  const bar=document.createElement('div');bar.className='putar';bar.hidden=true;c.appendChild(bar);let t=null,i=-1,main=false,sesi=0;
+  const T=[lisan(x.q),...x.s.map(s=>lisan(s[0])+'. '+lisan(s[1])),'Modifikasi. '+lisan(x.m)];S.pt=S.pt||{v:1,r:1};
+  const stop=()=>{sesi++;clearTimeout(t);try{speechSynthesis.cancel()}catch(e){}main=false;ui()},mark=()=>$$('li',c).forEach((e,k)=>e.classList.toggle('kini',main&&k===i-1));
+  const ui=()=>{bar.hidden=i<0;b.hidden=i>=0;if(i<0)return;const v=suaraID();bar.innerHTML=`<div class="bar"><i style="width:${100*(i+1)/T.length}%"></i></div><div class="row" style="gap:6px;margin-top:8px"><button class="btn sm primary" data-pp>${main?'⏸ Jeda':i>=T.length-1?'↺ Ulang':'▶ Lanjut'}</button><button class="btn sm" data-pb>◀ Mundur</button><button class="btn sm" data-pr>Kecepatan ${idn(S.pt.r)}×</button><button class="btn sm" data-pv aria-pressed="${!!S.pt.v}">${S.pt.v?'🔊 Suara nyala':'🔇 Suara mati'}</button><button class="btn sm" data-px>Tutup</button></div>${S.pt.v&&!v?'<p class="note">Perangkat ini belum punya suara bahasa Indonesia, jadi langkahnya dibuka tanpa dibacakan.</p>':''}`;
+    $('[data-pp]',bar).onclick=()=>{if(main){stop();mark()}else{if(i>=T.length-1)i=0;play()}};$('[data-pb]',bar).onclick=()=>{i=Math.max(0,i-1);stop();buka(i);mark()};$('[data-pr]',bar).onclick=()=>{S.pt.r={0.75:1,1:1.25,1.25:1.5,1.5:.75}[S.pt.r]||1;save();if(main){stop();play()}else ui()};$('[data-pv]',bar).onclick=()=>{S.pt.v=S.pt.v?0:1;save();if(main){stop();play()}else ui()};$('[data-px]',bar).onclick=()=>{i=-1;stop();mark();putarAktif=null}};
+  const play=()=>{if(putarAktif&&putarAktif!==henti)putarAktif();putarAktif=henti;clearTimeout(t);main=true;const me=++sesi;buka(Math.min(i,x.s.length)+(i>x.s.length?1:0));ui();mark();
+    const lanjut=()=>{if(me!==sesi)return;if(i<T.length-1){i++;play()}else{main=false;ui();mark()}};const v=S.pt.v&&suaraID(),dur=Math.max(2600,T[i].length*62)/S.pt.r;
+    if(v){const u=new SpeechSynthesisUtterance(T[i]);u.voice=v;u.lang=v.lang;u.rate=S.pt.r;let sudah=false;const go=()=>{if(sudah)return;sudah=true;clearTimeout(t);setTimeout(lanjut,500)};u.onend=go;u.onerror=()=>{if(me===sesi&&!sudah){clearTimeout(t);t=setTimeout(go,dur)}};speechSynthesis.speak(u);t=setTimeout(go,dur*3+4000)}else t=setTimeout(lanjut,dur)};
+  const henti=()=>{stop();mark()};b.onclick=()=>{i=0;tutup();play()}}
+
+/* ====== KELAS: tugas dan laporan lewat kode, tanpa server ====== */
+const b64e=o=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const b64d=s=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));
+const cek4=s=>{let h=7;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return(h%1679616).toString(36).padStart(4,'0')};
+const kodeKe=o=>{const b=b64e(o);return b+cek4(b)};
+const kodeDari=s=>{s=String(s).replace(/\s+/g,'');if(s.length<8)return null;const b=s.slice(0,-4);if(cek4(b)!==s.slice(-4))return null;try{const o=b64d(b);return o&&typeof o==='object'?o:null}catch(e){return null}};
+const isTgl=d=>typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d);
+/* tugas: {i:id, t:judul, s:[keterampilan], n:soal per keterampilan, d:tenggat, a:1 angka sama, h:1 petunjuk boleh} */
+function bacaTugas(s){const o=kodeDari(s);if(!o||typeof o.i!=='string'||!/^\w{4,12}$/.test(o.i)||!Array.isArray(o.s))return null;const k=o.s.filter(x=>SKM[x]);if(!k.length||k.length>20)return null;return{i:o.i,t:String(o.t||'Tugas').slice(0,80),s:k,n:Math.max(1,Math.min(5,o.n|0)),d:isTgl(o.d)?o.d:'',a:o.a?1:0,h:o.h?1:0}}
+/* hasil: {j:'h', i, t, w:nama, u:id siswa, d:tgl, r:[[id soal,benar,jawaban]]}; laporan: {j:'l', w, u, d, k:tingkat} */
+function bacaHasil(s){const o=kodeDari(s);if(!o||typeof o.w!=='string'||typeof o.u!=='string'||!isTgl(o.d))return null;const z={j:o.j,w:o.w.slice(0,40),u:o.u.slice(0,12),d:o.d};
+  if(o.j==='l'&&typeof o.k==='string'&&/^[0-4]+$/.test(o.k)&&o.k.length===SK.length)return{...z,k:o.k};
+  if(o.j==='h'&&typeof o.i==='string'&&Array.isArray(o.r)&&o.r.length<=100){const r=o.r.filter(x=>Array.isArray(x)&&typeof x[0]==='string'&&SKQ[x[0].split('.').slice(0,2).join('.')]).map(x=>[x[0].slice(0,60),x[1]?1:0,typeof x[2]==='number'?x[2]:String(x[2]??'').slice(0,30)]);if(r.length)return{...z,i:o.i.slice(0,12),t:String(o.t||'Tugas').slice(0,80),r}}
+  return null}
+const KL=()=>{S.kls=S.kls||{buat:[],masuk:[],hasil:[]};S.sid=S.sid||Math.random().toString(36).slice(2,10);return S.kls};
+const salinBtn=(btn,txt)=>btn.onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(e){const t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{ok=document.execCommand('copy')}catch(x){}t.remove()}const o=btn.textContent;btn.textContent=ok?'Tersalin':'Gagal, salin dari kotak';setTimeout(()=>btn.textContent=o,1800)};
+const linkTugas=k=>/^https?:/.test(location.protocol)?location.href.split('#')[0]+'#tugas-'+k:'';
+function unduh(nama,isi,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+isi],{type}));a.download=nama;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+const csv=R=>R.map(r=>r.map(c=>{c=String(c);if(/^[=+\-@\t]/.test(c)&&!/^-?\d+$/.test(c))c="'"+c;return'"'+c.replace(/"/g,'""')+'"'}).join(';')).join('\r\n');
+const tenggat=d=>!d?'tanpa tenggat':d<dISO()?`lewat tenggat ${d}`:d===dISO()?'tenggat hari ini':`tenggat ${d}`;
+
+function viewKelas(tab){KL();if(!['siswa','guru','laporan'].includes(tab))tab=S.klsTab||'siswa';S.klsTab=tab;save();
+  app.innerHTML=`<p class="eyebrow">Tugas dan laporan tanpa akun</p><h1>Kelas</h1><p class="lead muted" style="max-width:66ch">Guru atau orang tua membuat tugas dan membagikan kodenya. Siswa mengerjakan, lalu mengirim kode hasilnya kembali lewat WhatsApp atau cara lain.</p>
+  <div class="tabs">${[['siswa','Saya siswa'],['guru','Saya guru: buat tugas'],['laporan','Saya guru: lihat laporan']].map(([k,l])=>`<a class="chip" href="#kelas-${k}" aria-pressed="${k===tab}">${l}</a>`).join('')}</div><div id="kb"></div>
+  <p class="note section">Semua data tersimpan di browser ini saja. Kode hasil bukan pengaman: orang yang paham teknologi bisa mengubahnya. Pakai untuk memantau belajar, bukan untuk nilai rapor.</p>`;
+  ({siswa:klsSiswa,guru:klsGuru,laporan:klsLapor})[tab]($('#kb'))}
+
+function klsSiswa(b){const K=KL(),L=K.masuk.slice().sort((x,y)=>(x.sel?1:0)-(y.sel?1:0)||(x.d||'9').localeCompare(y.d||'9'));
+  b.innerHTML=`<div class="grid g2"><div class="card"><h3>Buka tugas</h3><p class="muted">Tempel kode atau tautan tugas dari gurumu.</p><textarea id="kt" rows="3" aria-label="Kode tugas"></textarea><button class="btn primary" id="kto">Buka</button><p class="note" id="ktm" aria-live="polite"></p></div>
+  <div class="card"><h3>Kirim laporan penguasaan</h3><p class="muted">Kodenya memuat namamu dan tingkat ${SK.length} keterampilan.</p><label>Namamu <input type="text" id="kn" maxlength="40" value="${esc(S.nama2||'')}"></label><div class="row" style="margin-top:10px"><button class="btn" id="klp">Buat kode laporan</button></div><div id="kl"></div></div></div>
+  <section class="section"><h2>Tugasku</h2>${L.length?`<div class="blist">${L.map(t=>`<a class="babr" href="#tugas-${t.k}"><span class="bt"><b>${esc(t.t)}</b><small>${t.s.length*t.n} soal · ${tenggat(t.d)}</small></span><span class="bs">${t.sel?`<span class="okc">✓ ${t.sel.c}/${t.sel.n}</span>`:t.r&&t.r.length?`soal ${t.r.length+1}`:'<span class="tag c34">belum</span>'}</span></a>`).join('')}</div>`:'<p class="muted">Belum ada tugas.</p>'}</section>`;
+  $('#kto').onclick=()=>{const s=$('#kt').value.trim().replace(/^[\s\S]*#tugas-/,'');if(!bacaTugas(s)){$('#ktm').textContent='Kode ini tidak terbaca. Pastikan disalin utuh dari awal sampai akhir.';return}location.hash='tugas-'+s.replace(/\s+/g,'')};
+  $('#klp').onclick=()=>{const w=$('#kn').value.trim();if(!w){$('#kn').focus();return}S.nama2=w;save();kodeBox($('#kl'),kodeKe({j:'l',w,u:S.sid,d:dISO(),k:SK.map(s=>lvl(s.id)).join('')}),'Kode laporan')}}
+function kodeBox(el,k,l,link){el.innerHTML=`<label class="kdl">${l}<textarea readonly rows="3">${k}</textarea></label><div class="row" style="gap:6px"><button class="btn primary sm" data-s1>Salin kode</button>${link?'<button class="btn sm" data-s2>Salin tautan</button>':''}</div>`;salinBtn($('[data-s1]',el),k);if(link)salinBtn($('[data-s2]',el),link);$('textarea',el).onclick=e=>e.target.select()}
+
+function klsGuru(b){const K=KL(),pil=new Set;
+  b.innerHTML=`<div class="card"><h3>1. Pilih keterampilan</h3><p class="muted">Paling banyak 20.</p><div class="row"><label>Bab <select id="gb">${STG.map(t=>`<optgroup label="${t.n}">${modsOf(t.b).map(m=>`<option value="${m.id}">${esc(noT(m))}</option>`).join('')}</optgroup>`).join('')}</select></label></div><div id="gs" class="gsk"></div><p id="gp" class="note" aria-live="polite"></p></div>
+  <div class="card" style="margin-top:14px"><h3>2. Atur tugas</h3><div class="gatur"><label>Judul<input type="text" id="gj" maxlength="80" placeholder="Misalnya: PR pecahan"></label><label>Soal per keterampilan<select id="gn">${[1,2,3,4,5].map(n=>`<option ${n===2?'selected':''}>${n}</option>`).join('')}</select></label><label>Tenggat<input type="date" id="gd" min="${dISO()}"></label><label>Angka soal<select id="ga"><option value="0">Berbeda tiap siswa</option><option value="1">Sama untuk semua</option></select></label><label>Petunjuk<select id="gh"><option value="0">Tidak boleh, satu kali jawab</option><option value="1">Boleh, dan boleh mencoba lagi</option></select></label></div><button class="btn primary" id="gg" disabled>Buat tugas</button><div id="gk"></div></div>
+  <section class="section"><h2>Tugas yang sudah dibuat</h2>${K.buat.length?`<div class="blist">${K.buat.slice().reverse().map(t=>`<div class="babr"><span class="bt"><b>${esc(t.t)}</b><small>${t.s.length} keterampilan, ${t.s.length*t.n} soal · ${tenggat(t.d)}</small></span><span class="bs row" style="gap:6px"><button class="btn sm" data-sk="${t.i}">Salin kode</button><a class="btn sm" href="#kelas-laporan">Laporan</a></span></div>`).join('')}</div>`:'<p class="muted">Belum ada.</p>'}</section>`;
+  const st=()=>{$('#gp').innerHTML=pil.size?`Dipilih ${pil.size}: ${[...pil].map(k=>`${esc(SKM[k].n)} (${esc(MOD[SKM[k].t].t)})`).join('; ')}`:'Belum ada yang dipilih.';$('#gg').disabled=!pil.size};
+  const bab=()=>{$('#gs').innerHTML=skOf($('#gb').value).map(s=>`<label><input type="checkbox" value="${s.id}" ${pil.has(s.id)?'checked':''}> <span>${esc(s.n)}</span> <small class="muted">contoh: ${fmt(genQ(s.t,s.g[0],'1').q.replace(/<table[\s\S]*<\/table>/,'(tabel)'))}</small></label>`).join('');$$('#gs input').forEach(c=>c.onchange=()=>{if(c.checked){if(pil.size>=20){c.checked=false;return}pil.add(c.value)}else pil.delete(c.value);st()})};
+  $('#gb').onchange=bab;bab();st();$$('[data-sk]').forEach(x=>salinBtn(x,kodeKe(K.buat.find(t=>t.i===x.dataset.sk))));
+  $('#gg').onclick=()=>{const t={i:Math.random().toString(36).slice(2,8).padEnd(6,'0'),t:$('#gj').value.trim()||'Tugas '+dISO(),s:[...pil],n:+$('#gn').value,d:$('#gd').value,a:+$('#ga').value,h:+$('#gh').value};K.buat.push(t);save();const k=kodeKe(t),l=linkTugas(k);klsGuru(b);kodeBox($('#gk'),k,'Kode tugas',l);const p=document.createElement('p');p.className='note';p.innerHTML=`Siswa menempelkan kode ini di menu Kelas.${l?' Kalau mereka membuka aplikasi dari alamat web yang sama, tautannya langsung membuka tugas.':''} <a href="#tugas-${k}">Lihat sebagai siswa</a>`;$('#gk').appendChild(p)}}
+
+/* laporan guru */
+function klsLapor(b){const K=KL();const T={};K.hasil.filter(h=>h.j==='h').forEach(h=>(T[h.i]=T[h.i]||{t:h.t,h:[]}).h.push(h));K.buat.forEach(t=>T[t.i]=T[t.i]||{t:t.t,h:[]});const P=K.hasil.filter(h=>h.j==='l');
+  b.innerHTML=`<div class="card"><h3>Tempel kode dari siswa</h3><p class="muted">Boleh beberapa kode sekaligus, satu kode per baris. Hasil baru dari siswa dan tugas yang sama menggantikan yang lama.</p><textarea id="lt" rows="4" aria-label="Kode hasil atau laporan"></textarea><button class="btn primary" id="lm">Masukkan</button><p id="lp" class="note" aria-live="polite">${esc(klsLapor.msg||'')}</p></div><section class="section"><h2>Laporan per tugas</h2><div id="lh">${Object.keys(T).length?'':'<p class="muted">Belum ada tugas atau hasil.</p>'}</div></section><section class="section"><h2>Penguasaan per siswa</h2><div id="lk">${P.length?'':'<p class="muted">Belum ada laporan penguasaan.</p>'}</div></section>${K.hasil.length?'<p class="section"><button class="btn sm" id="lx">Hapus semua hasil siswa</button></p>':''}`;klsLapor.msg='';
+  $('#lm').onclick=()=>{const L=$('#lt').value.split(/\n+/).map(s=>s.trim()).filter(Boolean);let ok=0,no=0;L.forEach(s=>{const h=bacaHasil(s);if(!h){no++;return}ok++;K.hasil=K.hasil.filter(x=>!(x.j===h.j&&x.u===h.u&&x.w===h.w&&x.i===h.i));K.hasil.push(h)});save();klsLapor.msg=`${ok} kode masuk${no?`, ${no} tidak terbaca. Minta siswa menyalin ulang`:''}.`;klsLapor(b)};
+  const lx=$('#lx');if(lx)lx.onclick=()=>{if(lx.dataset.c!=='1'){lx.dataset.c=1;lx.textContent='Yakin? Tidak bisa dibatalkan';return}K.hasil=[];save();klsLapor(b)};
+  Object.entries(T).forEach(([i,t])=>{const d=document.createElement('details');d.className='card lap';d.open=t.h.length>0;const sk=[...new Set(t.h.flatMap(h=>h.r.map(r=>SKQ[r[0].split('.').slice(0,2).join('.')])))].sort((x,y)=>SK.indexOf(SKM[x])-SK.indexOf(SKM[y]));
+    const nil=(h,k)=>{const r=h.r.filter(r=>SKQ[r[0].split('.').slice(0,2).join('.')]===k);return r.length?[r.filter(x=>x[1]).length,r.length]:null},pc=(c,n)=>Math.round(100*c/n);
+    d.innerHTML=`<summary><b>${esc(t.t)}</b> · ${t.h.length} siswa</summary>${t.h.length?`<div class="tblwrap"><table class="tbl lapt"><tr><th>Siswa</th><th>Nilai</th>${sk.map(k=>`<th>${esc(SKM[k].n)}</th>`).join('')}<th>Tanggal</th></tr>${t.h.map((h,z)=>{const c=h.r.filter(r=>r[1]).length;return`<tr><td><button class="lnk" data-jw="${z}">${esc(h.w)}</button></td><td class="mono"><b>${pc(c,h.r.length)}</b></td>${sk.map(k=>{const v=nil(h,k);return v?`<td class="mono sel${v[0]===v[1]?3:v[0]?2:1}">${v[0]}/${v[1]}</td>`:'<td>–</td>'}).join('')}<td class="mono">${h.d}</td></tr>`}).join('')}<tr><td><b>Kelas</b></td><td class="mono"><b>${pc(t.h.reduce((a,h)=>a+h.r.filter(r=>r[1]).length,0),t.h.reduce((a,h)=>a+h.r.length,0))}</b></td>${sk.map(k=>{let c=0,n=0;t.h.forEach(h=>{const v=nil(h,k);if(v){c+=v[0];n+=v[1]}});return`<td class="mono">${pc(c,n)}%</td>`}).join('')}<td></td></tr></table></div><p class="note">Tekan nama siswa untuk melihat jawabannya.</p><button class="btn sm" data-csv>Unduh CSV</button><div class="jw"></div>`:'<p class="muted">Belum ada hasil yang masuk.</p>'}`;$('#lh').appendChild(d);
+    $$('[data-jw]',d).forEach(x=>x.onclick=()=>{const h=t.h[+x.dataset.jw];$('.jw',d).innerHTML=`<h3 style="margin-top:14px">Jawaban ${esc(h.w)}</h3>${h.r.map((r,n)=>{const q=qById(r[0]);if(!q)return'';const a=typeof r[2]==='number'?(q.o[r[2]]!==undefined?fmt(q.o[r[2]]):'–'):esc(r[2]||'–');return`<div class="jwr"><p>${n+1}. ${fmt(q.q)}</p><p>${r[1]?'<b class="okc">Benar</b>':'<b class="noc">Salah atau dengan bantuan</b>'} · jawaban siswa: ${a} · kunci: ${fmt(q.o[0])}</p></div>`}).join('')}`});
+    const cs=$('[data-csv]',d);if(cs)cs.onclick=()=>unduh('laporan-tugas.csv',csv([['Tugas','Siswa','Tanggal','Benar','Soal','Nilai',...sk.map(k=>SKM[k].n)],...t.h.map(h=>{const c=h.r.filter(r=>r[1]).length;return[t.t,h.w,h.d,c,h.r.length,pc(c,h.r.length),...sk.map(k=>{const v=nil(h,k);return v?pc(...v):''})]})]),'text/csv')});
+  if(P.length){const d=$('#lk');const draw=b0=>{const L=skTh(b0);d.innerHTML=`<div class="row" style="gap:6px;margin-bottom:10px">${STG.map(t=>`<button class="chip" data-lt="${t.b}" aria-pressed="${t.b===b0}">${t.n}</button>`).join('')}</div><div class="tblwrap"><table class="tbl lapt"><tr><th>Keterampilan</th>${P.map(p=>`<th>${esc(p.w)}<br><small>${p.d}</small></th>`).join('')}</tr><tr><td><b>Mahir ke atas</b></td>${P.map(p=>`<td class="mono"><b>${Math.round(100*L.filter(s=>+p.k[SK.indexOf(s)]>=3).length/L.length)}%</b></td>`).join('')}</tr>${L.map(s=>`<tr><td>${esc(s.n)}<br><small class="muted">${esc(MOD[s.t].t)}</small></td>${P.map(p=>{const v=+p.k[SK.indexOf(s)];return`<td>${lvDot(v)} <small>${LV[v]}</small></td>`}).join('')}</tr>`).join('')}</table></div><button class="btn sm" id="lc" style="margin-top:10px">Unduh CSV semua tahap</button>`;$$('[data-lt]',d).forEach(x=>x.onclick=()=>draw(+x.dataset.lt));$('#lc').onclick=()=>unduh('penguasaan-kelas.csv',csv([['Bab','Keterampilan',...P.map(p=>p.w)],...SK.map((s,i)=>[MOD[s.t].t,s.n,...P.map(p=>LV[+p.k[i]])])]),'text/csv')};draw(1)}}
+
+/* siswa mengerjakan tugas */
+function viewTugas(k){const t=bacaTugas(k);if(!t){app.innerHTML=`<h1 class="h1s">Tugas tidak terbaca</h1><p>Kodenya tidak lengkap atau berubah. Minta gurumu mengirim ulang.</p><a class="btn" href="#kelas-siswa">Ke halaman Kelas</a>`;return}
+  const K=KL();let M=K.masuk.find(x=>x.i===t.i);if(!M){M={...t,k};K.masuk.push(M);save()}const tot=t.s.length*t.n;
+  app.innerHTML=`<p class="bc"><a href="#kelas-siswa">Kelas</a> / Tugas</p><h1 class="h1s">${esc(t.t)}</h1><p class="muted">${tot} soal · ${tenggat(t.d)} · ${t.h?'petunjuk boleh dibuka, tetapi soalnya tidak dihitung benar':'tanpa petunjuk, satu kali jawab'}</p><div id="tb" class="section"></div>`;const box=$('#tb');
+  const awal=()=>{box.innerHTML=`<div class="card"><p>Keterampilan di tugas ini:</p><ul>${t.s.map(s=>`<li>${esc(SKM[s].n)} <span class="muted">(${esc(MOD[SKM[s].t].t)})</span></li>`).join('')}</ul><label>Namamu <input type="text" id="tw" maxlength="40" value="${esc(M.w||S.nama2||'')}" ${M.r&&M.r.length?'disabled':''}></label><p class="note">Nama dan jawabanmu masuk ke kode hasil yang kamu kirim sendiri.</p><button class="btn primary" id="tm">${M.r&&M.r.length?`Lanjutkan dari soal ${M.r.length+1}`:'Mulai'}</button></div>`;
+    $('#tm').onclick=()=>{const w=$('#tw').value.trim();if(!w){$('#tw').focus();return}S.nama2=M.w=w;if(!M.q){const sd=t.i+(t.a?'':S.sid);M.q=t.s.flatMap((s,z)=>drawSk(s,t.n,sd+'x'+z).map(q=>q.id));M.r=[]}save();kerja()}};
+  const kerja=()=>{const qs=M.q.map(qById);jalan(box,qs,{latih:!!t.h,judul:'Tugas',mulai:M.r.map(([ok,a],i)=>[qs[i],!!ok,a]),onStep:R=>{M.r=R.map(r=>[r[1]?1:0,r[2]]);save()},onEnd:R=>{const c=R.filter(r=>r[1]).length;const L=nilaiUji(R);M.sel={c,n:R.length,d:dISO()};catat('Tugas: '+t.t,R.length,c);save();hasil(L)}})};
+  const hasil=L=>{box.innerHTML=`<div class="card"><p class="eyebrow">Selesai ${M.sel.d}</p><h2>${M.sel.c} dari ${M.sel.n} benar</h2><p>Kirim kode ini ke gurumu.</p><div id="th"></div></div>${L?naikHTML(L):''}<p style="margin-top:14px"><button class="btn" id="tu">Kerjakan ulang</button></p>`;kodeBox($('#th'),kodeKe({j:'h',i:t.i,t:t.t,w:M.w,u:S.sid,d:M.sel.d,r:M.q.map((q,i)=>[q,M.r[i][0],M.r[i][1]])}),'Kode hasil');$('#tu').onclick=()=>{M.r=[];delete M.sel;save();kerja()}};
+  M.sel?hasil():awal()}
 
 /* ====== LAB INTERAKTIF 2D ====== */
 /* lab: {id,t,d,m,init,ctl,view(p)->{s:svg/html, r:html}, miss:[{t,ok(p)}], act:{nama:fn}} */
@@ -4915,13 +5352,17 @@ function panduanIsi(){
    <tr><td><b>Lab dan Model 3D</b></td><td>Ada di sebagian bab. Geser angkanya sampai misinya tercentang.</td><td>Semua misi tercentang.</td></tr>
    <tr><td><b>Tes naik tangga</b></td><td>10 soal baru tanpa catatan.</td><td>Nilai 80% ke atas. Bab diberi tanda ✓.</td></tr></table>
    <p>Kalau waktumu sempit, Pendalaman boleh ditunda. Tes naik tangga tidak bergantung padanya.</p>`],
+  ['kuasa','Penguasaan dan latihan keterampilan',`<p>Tiap bab dipecah menjadi 2 sampai 4 keterampilan, seluruhnya ${SK.length}. Tingkat tiap keterampilan terlihat di ${L('kuasa','Penguasaan')}.</p><div class="tblwrap"><table class="tbl"><tr><th>Tingkat</th><th>Cara mencapainya</th></tr><tr><td>${lvDot(1)} <b>Perlu latihan</b></td><td>Benar 0 sampai 2 dari 4 di latihan, atau salah di tes.</td></tr><tr><td>${lvDot(2)} <b>Mulai paham</b></td><td>Benar 3 dari 4 di latihan, atau benar di tes.</td></tr><tr><td>${lvDot(3)} <b>Mahir</b></td><td>Benar 4 dari 4 di latihan tanpa bantuan, atau benar lagi di tes.</td></tr><tr><td>${lvDot(4)} <b>Menguasai</b></td><td>Sudah Mahir, lalu benar lagi di kuis, tes, tantangan, atau tugas. Latihan saja tidak cukup.</td></tr></table></div>
+   <ul><li><b>Latihan keterampilan</b> berisi 4 soal. Sebagian dipilih, sebagian diketik. Kalau macet, buka petunjuk satu per satu. Soal yang memakai petunjuk atau percobaan kedua tidak dihitung benar, dan latihannya boleh diulang.</li><li><b>Kuis, Tes tahap, Tantangan puncak, dan tes naik tangga</b> mencampur banyak keterampilan. Semua benar menaikkan satu tingkat, semua salah menurunkan satu tingkat. Tes boleh ditinggal dan dilanjutkan.</li><li><b>Tantangan penguasaan</b> berisi 6 soal dari 3 keterampilan dan terbuka setiap 12 jam.</li><li><b>Latihan bebas, Hitung Cepat, dan CBT</b> tidak mengubah tingkat.</li><li><b>Jawaban ketik</b> menerima 1250, 1.250, 2,5, 3/4, dan 1 1/2.</li><li><b>Coretan</b> di bawah soal bisa ditulisi dengan jari, pena, atau mouse. Isinya tidak disimpan.</li><li><b>Poin dan ${L('lencana','lencana')}</b> menandai usaha. Keduanya bukan nilai.</li></ul>`],
+  ['putar','Memutar penjelasan contoh',`<p>Di tab "2 Lihat contoh", tekan <b>▶ Putar penjelasan</b>. Langkahnya terbuka satu per satu seperti di papan tulis, dan dibacakan kalau perangkatmu punya suara bahasa Indonesia. Kamu bisa menjeda, mundur, dan mengatur kecepatannya. Suaranya buatan mesin, jadi beberapa rumus mungkin terdengar kaku. Tulisannya tetap yang jadi pegangan.</p>`],
+  ['kelas','Memberi dan mengerjakan tugas',`<ol><li><b>Guru</b> membuka ${L('kelas-guru','Kelas')}, memilih keterampilan, jumlah soal, dan tenggat, lalu mengirim kodenya.</li><li><b>Siswa</b> menempelkan kode di ${L('kelas-siswa','Kelas')}, mengisi nama, dan mengerjakan.</li><li>Di akhir muncul <b>kode hasil</b>. Siswa menyalin dan mengirimkannya kembali.</li><li><b>Guru</b> menempelkan semua kode hasil di ${L('kelas-laporan','Laporan')}. Muncul nilai per siswa, hasil per keterampilan, jawaban tiap soal, dan berkas CSV.</li></ol><p>Tidak ada akun dan tidak ada server, jadi hasilnya tidak terkirim sendiri. Kode hasil memuat nama yang diisi siswa. Kode itu bisa diubah oleh orang yang paham teknologi, jadi jangan dipakai sebagai nilai resmi.</p>`],
   ['salah','Kalau jawabanmu salah',`<p>Pilih jenis kesalahannya setiap kali. Obatnya berbeda, dan rangkumannya muncul di Peta.</p><table class="tbl"><tr><th>Jenis</th><th>Contohnya</th><th>Obatnya</th></tr><tr><td><b>Salah konsep</b></td><td>$\\frac12+\\frac13=\\frac25$</td><td>Kembali ke tab 1. Jangan menambah soal dulu.</td></tr><tr><td><b>Salah hitung</b></td><td>Caranya benar, tetapi $7\\times8=54$</td><td>${L('hitung','Hitung Cepat')} 5 menit sehari.</td></tr><tr><td><b>Salah baca soal</b></td><td>Ditanya sisanya, dijawab yang terpakai</td><td>Tulis "diketahui" dan "ditanya". Berlatih di ${L('cerita','Soal Cerita')}.</td></tr></table><p>Soal yang salah tersimpan di ${L('latihan-wrong','Latihan, pilihan "Soal yang salah"')} dan hilang sendiri setelah kamu menjawabnya dengan benar.</p>`],
   ['ulang','Supaya tidak lupa',`<p>Setelah lulus, sebuah bab muncul lagi di Peta untuk diulang 1, 3, 7, 14, 30, lalu 60 hari kemudian. Cukup 5 soal. Kalau nilainya di bawah 80%, jaraknya kembali ke 1 hari. ${L('rumus','Kartu rumus')} cocok untuk waktu tunggu yang singkat.</p>`],
   ['rencana','Memilih rencana',`<div class="tblwrap"><table class="tbl"><tr><th>Lama</th><th>Bawaan</th><th>Isinya</th><th>Cocok untuk</th></tr>${Object.keys(RB_OPT).map(k=>{const o=RB_OPT[k],p=rbPlan(+k,null,new Date(),1);return`<tr><td><b>${o.n}</b></td><td>${o.spw} sesi per minggu, ${o.q} soal</td><td>${p.T} sesi: ${p.L} belajar${p.B?`, ${p.B} tes tahap`:''}${p.R?`, ${p.R} ulangan`:''}, ${p.F} try out</td><td>${{1:'Mengulang semua. Bukan untuk belajar dari nol.',3:'Sudah pernah belajar, menjelang ujian.',6:'Kebanyakan orang.',9:'Sambil sekolah atau bekerja.',12:'Belajar dari nol sampai kalkulus.'}[k]}</td></tr>`}).join('')}</table></div>
    <p><b>50 bab tidak mungkin dipelajari dari nol dalam satu bulan.</b> Pilihan satu bulan menggabungkan dua atau tiga bab per sesi. Kalau kamu hanya perlu sebagian, ubah "Mulai dari" ke tahap yang kamu tuju. Jadwalnya bisa dicetak atau diunduh ke kalender (.ics).</p><p>Bab yang mendapat dua sesi atau lebih selalu ditutup sesi pendalaman. Sesi dianggap selesai kalau tes penutupnya 70% ke atas. Kalau tertinggal, lanjutkan saja sesi berikutnya. Aplikasi menghitung ulang perkiraan tanggal selesainya.</p>`],
   ['fitur','Fitur lain',`<ul><li>${L('lab','Lab')}: ${LABS.length} lab interaktif. ${L('3d','Model 3D')}: ${Object.keys(SC3).length} model yang bisa diputar.</li><li>${L('latihan','Latihan')}: ${NGEN} pola soal. Angkanya dibuat baru setiap kali, jadi menghafal kunci tidak ada gunanya.</li><li>${L('rumus','Rumus')}: ${RUMUS.length} rumus dan istilah, masing-masing dengan alasannya.</li><li>${L('cbt','CBT')}: ${cbtPackages().length} paket dengan waktu berjalan, tanda ragu-ragu, dan analisis per bab. Mulai setelah paling sedikit satu tahap selesai.</li><li>${L('tanya','Tanya AI')}: tanpa internet, ia mencari jawabannya di materi dan menyelesaikan beberapa jenis soal langkah demi langkah. Untuk percakapan dua arah, isi kunci API Anthropic milikmu sendiri di Pengaturan AI. Pemakaiannya ditagih ke akunmu.</li></ul>`],
   ['jam','Contoh satu sesi 60 menit',`<table class="tbl"><tr><th>Menit</th><th>Kegiatan</th></tr><tr><td>0–5</td><td>Hitung Cepat, atau ulangan 5 soal yang sudah waktunya</td></tr><tr><td>5–20</td><td>Tab 1, lalu tulis penjelasanmu</td></tr><tr><td>20–30</td><td>Dua contoh, tebak langkahnya</td></tr><tr><td>30–50</td><td>10 sampai 15 soal, tandai jenis kesalahannya</td></tr><tr><td>50–60</td><td>Tes sesi atau tes naik tangga</td></tr></table>`],
-  ['guru','Untuk orang tua dan guru',`<ul><li>Lihat <b>jenis kesalahan</b> di Peta, bukan hanya nilainya. Anak yang sering salah baca soal tidak perlu diajari ulang konsepnya.</li><li>Minta anak <b>menjelaskan</b>, bukan hanya menjawab. Kotak "Jelaskan dengan bahasamu sendiri" bisa dipakai sebagai bahan.</li><li>Untuk tugas kelas, pakai paket CBT buatan sendiri. Pilih babnya, tingkatnya, dan jumlah soalnya. Tiap anak mendapat angka yang berbeda.</li></ul>`],
+  ['guru','Untuk orang tua dan guru',`<ul><li>Lihat <b>jenis kesalahan</b> di Peta, bukan hanya nilainya. Anak yang sering salah baca soal tidak perlu diajari ulang konsepnya.</li><li>Minta anak <b>menjelaskan</b>, bukan hanya menjawab. Kotak "Jelaskan dengan bahasamu sendiri" bisa dipakai sebagai bahan.</li><li>Untuk tugas per keterampilan, pakai halaman ${L('kelas-guru','Kelas')}. Untuk ujian kelas, pakai paket CBT buatan sendiri. Pilih babnya, tingkatnya, dan jumlah soalnya. Tiap anak mendapat angka yang berbeda.</li></ul>`],
   ['data','Progres dan pindah perangkat',`<p>Progres hanya tersimpan di browser yang kamu pakai. Berkas di laptop dan halaman web dianggap dua tempat yang berbeda, jadi progresnya juga terpisah. Untuk memindahkannya, unduh berkas progres di tempat lama, lalu muat di tempat baru.</p><div class="row" data-app style="margin:10px 0"><button class="btn" id="pdx">Unduh progres</button><label class="btn" style="cursor:pointer">Muat progres<input type="file" id="pdi" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;height:1px"></label></div><p id="pdm" class="note" data-app aria-live="polite"></p><p>Berkas itu tidak memuat kunci API. Nama yang kamu isi di CBT ikut tersimpan di dalamnya.</p>`],
   ['catatan','Yang perlu kamu tahu',`<ul><li>Pembagian SD, SMP, dan SMA mengikuti pola umum di sekolah Indonesia. Susunan ini <b>belum dicocokkan dengan dokumen kurikulum resmi</b>, dan urutan di sekolahmu bisa berbeda.</li><li>Di SMA, sebagian bab Tahap 5 sampai 7 biasanya masuk matematika tingkat lanjut atau peminatan. Contohnya vektor, polinomial, geometri analitik, matriks transformasi, dan distribusi peluang.</li><li>CBT di sini hanya latihan. Nilainya tidak setara dengan nilai ujian resmi.</li><li>Kunci semua pola soal diperiksa dengan program dan satu contoh tiap pola baru dibaca ulang. Kalau menemukan yang janggal, periksa dengan guru atau buku.</li></ul>`]];
 }
