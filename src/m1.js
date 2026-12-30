@@ -1,12 +1,12 @@
 /* ====== MATERI 1-6: fondasi bilangan & geometri dasar ====== */
 const R=String.raw;
-const TAHAP=[
+const TAHAP_V1=[
  {b:1,n:'Tahap 1',t:'Fondasi bilangan',j:'SD',d:'Pecahan, FPB dan KPK, perbandingan, operasi bilangan. Harus otomatis, tanpa mikir lama.'},
  {b:2,n:'Tahap 2',t:'Geometri dasar',j:'SD–SMP',d:'Bangun datar, kesebangunan, dan bangun ruang. Pahami asal rumusnya, jangan dihafal terpisah.'},
  {b:3,n:'Tahap 3',t:'Aljabar',j:'SMP',d:'Gerbangnya matematika: garis lurus, kuadrat, sistem persamaan, pertidaksamaan, himpunan.'},
  {b:4,n:'Tahap 4',t:'Jembatan ke SMA',j:'SMA',d:'Trigonometri, peluang, fungsi, flowchart, barisan, statistika, matriks, eksponen, transformasi, aritmatika sosial.'},
  {b:5,n:'Tahap 5',t:'Puncak: kalkulus',j:'SMA',d:'Limit, turunan, dan integral. Ilmu tentang fungsi yang berubah.'}];
-const MODS=[
+const OLDM=[
 {id:'pec',no:'1',th:1,jen:'SD',t:'Pecahan',d:'Bagian dari satu kesatuan: senilai, tambah, kurang, kali, bagi, campuran, bertingkat.',
  vid:'Pecahan muncul lagi di perbandingan, aljabar, trigonometri, sampai kalkulus. Kalau pecahan lambat, semua materi di atasnya ikut lambat.',ke:['banding','opbil','trig','cacah'],
  story:['Setengah pizza tidak selalu sama','Kamu makan $\\frac12$ pizza kecil, temanmu $\\frac12$ pizza besar. Pecahannya sama, tapi banyaknya beda. Pecahan selalu menjawab "berapa bagian <b>dari apa</b>", jadi kesatuannya harus jelas dulu.'],

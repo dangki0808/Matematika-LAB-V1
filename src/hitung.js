@@ -10,6 +10,10 @@ const HC={
  fk:['FPB dan KPK',r=>{const k=r.i(2,8),a=k*r.i(2,6),b=k*r.i(2,6);if(a===b)return null;return r.f()<.5?[`FPB(${a}, ${b})`,gcd(a,b)]:[`KPK(${a}, ${b})`,lcm(a,b)]}],
  sud:['Sudut istimewa',r=>{const[t,v]=r.pick([['\\sin30^\\circ',[1,2]],['\\cos60^\\circ',[1,2]],['\\tan45^\\circ',1],['\\sin90^\\circ',1],['\\cos0^\\circ',1],['\\cos90^\\circ',0],['\\sin150^\\circ',[1,2]],['\\cos120^\\circ',[-1,2]],['\\sin270^\\circ',-1],['\\cos180^\\circ',-1],['\\tan135^\\circ',-1],['\\sin210^\\circ',[-1,2]],['\\sin^230^\\circ',[1,4]],['\\cos^245^\\circ',[1,2]],['\\sin^260^\\circ',[3,4]],['\\tan^260^\\circ',3],['\\tan^230^\\circ',[1,3]],['\\cos240^\\circ',[-1,2]]]);return[`$${t}$`,v]}],
  eks:['Pangkat dan logaritma',r=>{const a=r.pick([2,3,5,10]),n=r.i(2,a===2?8:a===10?5:4);return r.f()<.5?[`$${a}^{${n}}$`,a**n]:[`$ {}^{${a}}\\!\\log ${a**n}$`,n]}]};
+Object.assign(HC,{des:['Desimal',r=>{const a=r.i(2,9),b=r.i(2,9),k=r.i(0,2);return k===0?[`${idn(a/10)} × ${b}`,rnd2(a*b/10)]:k===1?[`${idn(a/10)} + ${idn((b*10+a)/100)}`,rnd2(a/10+(b*10+a)/100)]:[`${idn(rnd2(a*b/10))} : ${b}`,a/10]}],
+ trp:['Tripel Pythagoras',r=>{const [a,b,c]=r.pick([[3,4,5],[5,12,13],[8,15,17],[7,24,25],[20,21,29]]),k=c<6?r.i(1,6):c<14?r.i(1,3):1,m=r.i(0,2);return m===0?[`Sisi siku-siku ${a*k} dan ${b*k}, sisi miring?`,c*k]:m===1?[`Miring ${c*k}, satu sisi ${a*k}, sisi lain?`,b*k]:[`Miring ${c*k}, satu sisi ${b*k}, sisi lain?`,a*k]}],
+ cac:['Faktorial dan kombinasi',r=>{const m=r.i(0,2);if(m===0){const n=r.i(3,6);return[`$${n}!$`,fac(n)]}const n=r.i(4,9),k=r.i(1,3);return m===1?[`$C(${n},${k})$`,Cnr(n,k)]:[`$P(${n},${Math.min(k,2)})$`,Pnr(n,Math.min(k,2))]}],
+ tur:['Turunan di satu titik',r=>{const a=r.i(1,5),n=r.i(2,3),b=r.nz(-6,6),x=r.i(1,3);return[`$f(x)=${co(a,`x^${n}`)}${sg(b,'x')}$, $f'(${x})$`,a*n*x**(n-1)+b]}]});
 const HK=Object.keys(HC);
 const hS=()=>S.hitung||(S.hitung={best:{},daily:{}});
 /* "3/4", "0,75", "-2", "1.200" */

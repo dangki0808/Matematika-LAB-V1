@@ -353,12 +353,19 @@ a.chip,a.btn,.chip a{text-decoration:none}
 .prose{line-height:1.75}
 .goal{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.9rem}.goal select{width:auto;padding:3px 8px}
 .bar>i{background:linear-gradient(90deg,var(--purple),var(--orange))}
-.stairs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:end;margin-top:14px}
-.stair{display:flex;flex-direction:column;gap:6px;padding:14px;border-top:4px solid var(--c)!important;min-height:calc(200px + var(--h)*74px)}
-.stair h3{font-size:1rem}
-.stair .bnum{background:none;color:var(--c)}
-.bmod.now{color:var(--orange);font-weight:700}.bmod.now::after{content:" ●"}
-@media (max-width:980px){.stairs{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));align-items:stretch}.stair{min-height:0}}
+.stairs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;margin-top:14px}
+.stair{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:12px 10px;border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px 10px 0 0;background:var(--surface,#1c1530);color:var(--ink);font:inherit;text-align:left;cursor:pointer;min-height:calc(130px + var(--h)*26px)}
+.stair:hover{background:var(--accent-soft)}.stair[aria-pressed=true]{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 32%,transparent),transparent);border-color:var(--c)}
+.stair .bnum{background:none;color:var(--c);font-size:1.5rem;line-height:1}.stt{font:700 .86rem/1.25 var(--f-head,Verdana,sans-serif)}.stj,.stn{font-size:.78rem;color:var(--muted)}.stn{margin-top:auto}.stair .bbar{width:100%;margin:0}
+.stpan{border-top:4px solid var(--c)!important;border-radius:0 0 12px 12px}
+.blist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 22px;margin-top:8px}
+.babr{display:flex;gap:12px;align-items:center;padding:9px 6px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}.babr:hover{background:var(--accent-soft)}
+.babr .bn{flex:none;width:2.1em;text-align:right;font:700 1rem Verdana,sans-serif;color:var(--c)}.babr .bt{flex:1;min-width:0}.babr small{display:block;color:var(--muted);font-size:.8rem;line-height:1.4}.babr .bs{flex:none;font-size:.86rem}.babr.now{background:var(--warn-soft)}
+@media (max-width:760px){.stairs{gap:4px}.stair{padding:8px 5px;align-items:center;min-height:calc(66px + var(--h)*14px)}.stair .stt,.stair .stj{display:none}.stn{font-size:.72rem}}
+th .katex{text-transform:none;letter-spacing:0}
+svg.fig{display:block;width:100%;max-width:440px;height:auto;margin:14px auto}
+[hidden]{display:none!important}
+.pdn{max-width:78ch}.pdn h2{margin-top:1.6em}.pdn li{margin:.3em 0}
 .errbox{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}.errbox p{margin:4px 0}
 .why{color:var(--muted);font-size:.93rem;margin-top:2px}.why b{color:var(--orange)}
 .mdf{margin:12px 0;padding:10px 14px;border-radius:8px;background:var(--warn-soft)}
@@ -400,6 +407,7 @@ textarea{width:100%;resize:vertical;margin-top:8px}
     <a href="#rumus" data-v="rumus">Rumus</a>
     <a href="#cerita" data-v="cerita">Soal Cerita</a>
     <a href="#cbt" data-v="cbt">CBT</a>
+    <a href="#panduan" data-v="panduan">Panduan</a>
   </nav><button id="sndbtn" aria-label="Suara klik">🔊</button>
 </div></header>
 <main class="wrap" id="app" tabindex="-1"></main>

@@ -24,8 +24,8 @@ function mountLab(box,L){
   const p=Object.assign({},L.init),key='mis_'+L.id,md=S.labs[key]||(S.labs[key]={});let tm=null;
   box.innerHTML=`<div class="labgrid"><div class="card labstage"><div id="lsv"></div></div><div class="card ctrl" id="lct">${L.ctl.map(c=>{
     if(c.min!==undefined)return`<label><span class="row" style="justify-content:space-between"><span>${fmt(c.l)}</span><b class="mono" data-o="${c.k}"></b></span><input type="range" data-k="${c.k}" min="${c.min}" max="${c.max}" step="${c.step||1}"></label>`;
-    if(c.opt)return`<label>${fmt(c.l)}<select data-k="${c.k}">${c.opt.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')}</select></label>`;
-    if(c.txt)return`<label>${fmt(c.l)}<input type="text" data-k="${c.k}" autocomplete="off"></label>`;
+    if(c.opt)return`<label><span>${fmt(c.l)}</span><select data-k="${c.k}">${c.opt.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')}</select></label>`;
+    if(c.txt)return`<label><span>${fmt(c.l)}</span><input type="text" data-k="${c.k}" autocomplete="off"></label>`;
     return`<button class="btn sm" data-act="${c.act}">${c.l}</button>`}).join('')}</div><div class="card labread" id="lrd" aria-live="polite"></div>
     ${L.miss?`<div class="card labmiss"><h3>Misi</h3><p class="note">Geser pengaturan sampai misi tercapai. Centangnya muncul sendiri.</p><ol id="lms"></ol></div>`:''}</div>`;
   const api={p,draw,play(f,ms){api.stop();tm=setInterval(()=>{if(f()===false)api.stop();draw()},ms)},stop(){clearInterval(tm);tm=null},get on(){return!!tm}};
@@ -43,7 +43,7 @@ const labDone=l=>{const m=S.labs['mis_'+l.id];return m?Object.keys(m).length:0};
 function labCard(l){const n=labDone(l);return`<a class="card modcard" href="#lab-${l.id}"><span class="no">${l.m.map(t=>esc(MOD[t].t)).join(' · ')}</span><h3>${esc(l.t)}</h3><span class="muted" style="font-size:.9rem">${esc(l.d)}</span>${l.miss?`<span class="tag ${n===l.miss.length?'c34':''}" style="margin-top:auto;align-self:flex-start">Misi ${n}/${l.miss.length}</span>`:''}</a>`}
 function viewLabHub(){
   app.innerHTML=`<p class="eyebrow">${LABS.length} lab · geser, lihat, simpulkan</p><h1>Lab interaktif</h1><p class="lead muted" style="max-width:64ch">Ubah angkanya dan lihat bentuknya berubah saat itu juga. Tiap lab punya misi kecil supaya kamu menemukan sendiri aturannya, bukan menghafal.</p>
-  ${TAHAP.map(b=>{const ls=LABS.filter(l=>MOD[l.m[0]].th===b.b);return ls.length?`<section class="section"><h2 style="margin-bottom:12px">${b.n} · ${esc(b.t)}</h2><div class="grid g3">${ls.map(labCard).join('')}</div></section>`:''}).join('')}
+  ${STG.map(b=>{const ls=LABS.filter(l=>MOD[l.m[0]].th===b.b);return ls.length?`<section class="section"><h2 style="margin-bottom:12px">${b.n} · ${esc(b.t)}</h2><div class="grid g3">${ls.map(labCard).join('')}</div></section>`:''}).join('')}
   <section class="section card row" style="justify-content:space-between"><div><h3>Bangun ruang dan benda putar</h3><p class="muted" style="margin:0">Putar balik modelnya, buka jaring-jaringnya, dan isi kerucut ke dalam tabung.</p></div><a class="btn primary" href="#3d">Buka Model 3D</a></section>`}
 function viewLab(id){
   const l=LAB[id];if(!l){location.hash='lab';return}const i=LABS.indexOf(l),a=LABS[i-1],b=LABS[i+1];

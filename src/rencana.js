@@ -1,14 +1,14 @@
 /* ====== RENCANA BELAJAR ====== */
 /* sesi diukur dengan target soal yang beres, bukan menit */
 const RB_OPT={
-  1:{n:'1 bulan',d:30,spw:6,q:30,F:2,sep:false,lt:'Kilat. Satu materi satu sesi, cocok untuk mengulang materi yang pernah dipelajari.'},
-  3:{n:'3 bulan',d:91,spw:5,q:25,F:3,sep:true,lt:'Cepat, dengan ulangan berkala. Cocok menjelang ujian sekolah atau seleksi masuk.'},
+  1:{n:'1 bulan',d:30,spw:6,q:30,F:2,sep:false,grp:true,lt:'Kilat. Dua atau tiga bab per sesi, jadi hanya cocok untuk mengulang materi yang pernah dipelajari.'},
+  3:{n:'3 bulan',d:91,spw:5,q:25,F:3,sep:true,lt:'Cepat. Hampir setiap sesi satu bab baru. Cocok menjelang ujian sekolah atau seleksi masuk.'},
   6:{n:'6 bulan',d:182,spw:4,q:20,F:4,sep:true,lt:'Seimbang. Satu kali penuh semua materi, ditambah ulangan berjarak dan try out.'},
   9:{n:'9 bulan',d:273,spw:3,q:20,F:5,sep:true,lt:'Santai dan mendalam, sambil sekolah atau bekerja.'},
   12:{n:'12 bulan',d:365,spw:3,q:15,F:6,sep:true,lt:'Setahun penuh. Tiap materi dibagi per bagian, dengan banyak ulangan.'}};
 const RB_DAYS={2:[2,5],3:[1,3,5],4:[1,2,4,5],5:[1,2,3,4,5],6:[1,2,3,4,5,6],7:[0,1,2,3,4,5,6]};
-const RB_BCOL=['#FF5C6C','#FF9A3D','#C9A21B','#2FA866','#38A0D8'];
-const RB_HC={pec:'pec',fpb:'fk',banding:'per',opbil:'neg',datar:'kua',ruang:'kali',garis:'neg',kuadrat:'kua',trig:'sud',eks:'eks',sosial:'per'};
+const RB_BCOL=['#E5485A','#E07B1F','#B08D12','#2FA866','#2E93C9','#6470E0','#A35BE0'];
+const RB_HC={bil:'tk',oper:'kali',fpb:'fk',pec:'pec',desimal:'des',banding:'per',ukur:'bagi',bulat:'neg',akar:'kua',aljabar:'neg',linear:'neg',sosial:'per',garis:'neg',kuadrat:'kua',pyth:'trp',trig:'sud',eks:'eks',cacah:'cac',pmaj:'cac',distri:'cac',turunan:'tur',apturun:'tur'};
 const rbPlain=h=>String(h).replace(/<[^>]+>/g,'').replace(/\$([^$]*)\$/g,'$1').trim();
 const rbSecs=m=>{const h=[...String(m.core).matchAll(/<h4>([\s\S]*?)<\/h4>/g)].map(x=>rbPlain(x[1]));return h.length?h:['Materi inti']};
 const rbISO=dISO,rbS=()=>S.plan;
@@ -16,15 +16,21 @@ const rbFmt=d=>d.toLocaleDateString('id-ID',{weekday:'short',day:'numeric',month
 const rbParse=s=>{const [y,m,d]=String(s).split('-').map(Number);return y?new Date(y,m-1,d):new Date()};
 function rbDates(start,spw,n){const days=RB_DAYS[spw]||RB_DAYS[5],out=[],d=new Date(start);while(out.length<n){if(days.includes(d.getDay()))out.push(new Date(d));d.setDate(d.getDate()+1)}return out}
 const rbBl=s=>s.blok||(s.mod?MOD[s.mod].th:null);
+/* rencana kilat: bab berurutan dalam satu tahap digabung, paling banyak 3 bab per sesi */
+function rbKilat(dur,spw,start,from){const o=RB_OPT[dur],want=Math.round(o.d/7*spw),F=o.F,bs=TAHAP.map(b=>b.b).filter(b=>b>=from),cnt=bs.map(b=>modsOf(b).length),min=cnt.map(c=>Math.ceil(c/3)),n=min.slice();let L=n.reduce((a,b)=>a+b,0);
+  while(L<want-F){let bi=-1,br=1;n.forEach((v,i)=>{const r=cnt[i]/v;if(r>br+1e-9){br=r;bi=i}});if(bi<0)break;n[bi]++;L++}
+  const seq=[];bs.forEach((b,i)=>{const ms=modsOf(b).map(m=>m.id),k=n[i];for(let j=0;j<k;j++){const g=ms.slice(Math.floor(j*ms.length/k),Math.floor((j+1)*ms.length/k));seq.push({type:'belajar',mod:g[0],mods:g,part:1,parts:1,secs:g.map(t=>MOD[t].t),last:true,blokEnd:j===k-1?b:undefined})}});
+  for(let f=0;f<F;f++)seq.push({type:'akhir',k:f,F});const dates=rbDates(start,spw,seq.length);seq.forEach((s,i)=>{s.no=i+1;s.date=dates[i];s.q=o.q;s.blok=rbBl(s)});
+  return{dur,spw,start,o,T:seq.length,L,R:0,B:0,F,seq,from,end:dates[dates.length-1],late:seq.length>want}}
 function rbPlan(dur,spw,start,from=1){
-  const o=RB_OPT[dur];spw=spw||o.spw;const mods=MODS.filter(m=>m.th>=from),bl=TAHAP.map(b=>b.b).filter(b=>b>=from),N=mods.length;
+  const o=RB_OPT[dur];spw=spw||o.spw;if(o.grp&&CORE.filter(m=>m.th>=from).length>Math.round(o.d/7*spw)-o.F)return rbKilat(dur,spw,start,from);const mods=CORE.filter(m=>m.th>=from),bl=TAHAP.map(b=>b.b).filter(b=>b>=from),N=mods.length;
   const F=o.F,want=Math.round(o.d/7*spw),sep=o.sep&&want>=N+F+bl.length+4,B=sep?bl.length:0;
   const T=Math.max(N+F+B,want),rest=T-F-B,L=dur===1?rest:Math.max(N,Math.round(rest*.68)),Rv=rest-L;
   const w=mods.map(m=>rbSecs(m).length*400+m.core.length),W=w.reduce((a,b)=>a+b,0),n=w.map(x=>Math.max(1,Math.round(L*x/W)));const sum=()=>n.reduce((a,b)=>a+b,0);
   while(sum()>L)n[n.indexOf(Math.max(...n))]--;
   while(sum()<L){let best=0,bi=0;n.forEach((v,i)=>{const r=w[i]/v;if(r>best){best=r;bi=i}});n[bi]++}
   const seq=[];let last=null;
-  mods.forEach((m,mi)=>{if(last!==null&&m.th!==last&&sep)seq.push({type:'tesblok',blok:last});last=m.th;const secs=rbSecs(m),k=n[mi],core=Math.min(k,secs.length);
+  mods.forEach((m,mi)=>{if(last!==null&&m.th!==last&&sep)seq.push({type:'tesblok',blok:last});last=m.th;const secs=rbSecs(m),k=n[mi],core=Math.min(k>1?k-1:1,secs.length);
     for(let j=0;j<k;j++){if(j<core){const a=Math.floor(j*secs.length/core),b=Math.floor((j+1)*secs.length/core);seq.push({type:'belajar',mod:m.id,part:j+1,parts:k,secs:secs.slice(a,b),last:j===k-1})}else seq.push({type:'dalam',mod:m.id,part:j+1,parts:k,last:j===k-1})}});
   if(sep)seq.push({type:'tesblok',blok:last});else seq.forEach((x,i)=>{const nx=seq[i+1];if(!nx||MOD[nx.mod].th!==MOD[x.mod].th)x.blokEnd=MOD[x.mod].th});
   if(Rv>0){const end={};seq.forEach((x,i)=>end[rbBl(x)]=i);const c=bl.length,per=bl.map((_,k)=>Math.floor(Rv/c)+(k<Rv%c?1:0)),mult=[.4,1,2,4,8,13,20,30];const tg=[];
@@ -38,24 +44,30 @@ function rbPlan(dur,spw,start,from=1){
   return{dur,spw,start,o,T:seq.length,L,R:Rv,B,F,seq,from,end:dates[dates.length-1],late:T>want};
 }
 function rbTitle(s){const m=s.mod&&MOD[s.mod];
-  return s.type==='belajar'?`${m.t}${s.parts>1?` (${s.part}/${s.parts})`:''}`:s.type==='dalam'?`Pendalaman ${m.t} (${s.part}/${s.parts})`:s.type==='tesblok'?`Tes Tahap ${s.blok}: ${TH(s.blok).t}`:s.type==='ulang'?`Ulangan Tahap ${s.blok}: ${rbUl(s).map(t=>MOD[t].t).join(', ')}`:s.k===s.F-1?'Tes akhir semua materi':s.k===0?'Try out CBT 60 soal':s.k===1?'Try out penalaran':`Try out ${s.k+1}: soal cerita dan campuran`}
+  return s.mods?s.mods.map(t=>MOD[t].t).join(' + '):s.type==='belajar'?`${m.t}${s.parts>1?` (${s.part}/${s.parts})`:''}`:s.type==='dalam'?`Pendalaman ${m.t} (${s.part}/${s.parts})`:s.type==='tesblok'?`Tes Tahap ${s.blok}: ${TH(s.blok).t}`:s.type==='ulang'?`Ulangan Tahap ${s.blok}: ${rbUl(s).map(t=>MOD[t].t).join(', ')}`:s.k===s.F-1?'Tes akhir semua materi':s.k===0?'Try out CBT 60 soal':s.k===1?'Try out penalaran':`Try out ${s.k+1}: soal cerita dan campuran`}
 /* tiap ulangan mengambil 3 modul tahap itu secara bergiliran */
 function rbUl(s){const ms=modsOf(s.blok).map(m=>m.id),k=Math.min(3,ms.length);return Array.from({length:k},(_,i)=>ms[((s.r-1)*3+i)%ms.length])}
 const RB_TL={belajar:'Belajar',dalam:'Pendalaman',tesblok:'Tes tahap',ulang:'Ulangan',akhir:'Try out'};
 /* tes sesi: soal baru dari pola modulnya */
 function rbQ(s){const from=(S.plan&&S.plan.from)||1,all=b=>modsOf(b).map(m=>m.id);
-  if(s.type==='belajar'||s.type==='dalam')return s.blokEnd?{ts:all(s.blokEnd),n:12}:{ts:[s.mod],n:s.last?8:5};
-  if(s.type==='tesblok')return{ts:all(s.blok),n:15};if(s.type==='ulang')return{ts:rbUl(s),n:9};return{ts:MODS.filter(m=>m.th>=from).map(m=>m.id),n:s.k===s.F-1?30:15}}
+  if(s.type==='belajar'||s.type==='dalam')return s.blokEnd?{ts:all(s.blokEnd),n:12}:{ts:s.mods||[s.mod],n:s.mods?10:s.last?8:5};
+  if(s.type==='tesblok')return{ts:all(s.blok),n:15};if(s.type==='ulang')return{ts:rbUl(s),n:9};return{ts:CORE.filter(m=>m.th>=from).map(m=>m.id),n:s.k===s.F-1?30:15}}
 function rbTasks(s){
   const m=s.mod&&MOD[s.mod],q=rbQ(s),Z=Math.max(5,s.q-q.n),lb=m?labsOf(m.id):[],s3=m?s3of(m.id):[],hc=m&&RB_HC[m.id],t=[];
-  if(s.type==='belajar'){
+  if(s.mods){
+    t.push(['Pemanasan','Kerjakan latihan harian di Hitung Cepat, satu putaran.','#hitung-harian']);
+    s.mods.forEach(x=>t.push([MOD[x].t,`Baca "Pegang ini" dan "Jebakan umum", buka satu contoh, lalu ${Math.max(3,Math.floor(Z/s.mods.length))} soal.`,'#m-'+x]));
+    t.push(['Tandai yang belum lancar','Bab yang nilainya di bawah 70% jangan dilewati. Buka lagi konsepnya di hari yang sama.','#latihan-wrong']);
+  }else if(s.type==='belajar'){
     t.push(['Pemanasan',hc?`Hitung Cepat topik ${HC[hc][0].toLowerCase()}, satu putaran 10 soal.`:s.part===1?'Kerjakan latihan harian di Hitung Cepat, satu putaran.':'Tanpa melihat catatan, tulis lagi inti sesi sebelumnya.',hc?'#hitung-'+hc:'#hitung-harian']);
     t.push(['Paham konsepnya',`Baca bagian: ${s.secs.join('; ')}. Tutup, lalu jelaskan dengan bahasamu sendiri.`,'#m-'+m.id]);
     if(lb.length||s3.length)t.push(['Lihat bentuknya',`Buka ${lb.length?'lab '+lb[(s.part-1)%lb.length].t:'model '+SC3[s3[0]].t} dan selesaikan misinya.`,lb.length?'#lab-'+lb[(s.part-1)%lb.length].id:'#3d-'+s3[0]]);
     t.push(['Lihat contoh',`Buka contoh langkah demi langkah. Tebak dulu langkah berikutnya dan alasannya.`,'#m-'+m.id+'-contoh']);
+    if(s.parts===1)t.push(['Pendalaman, kalau sempat','Boleh ditunda ke akhir pekan. Tes sesi tidak bergantung padanya.','#m-'+m.id+'-dalam']);
     t.push(['Kerjakan sendiri',`Target ${Z} soal beres, mulai dari tingkat dasar. Tandai jenis kesalahan setiap kali salah.`,'#latihan-'+m.id]);
   }else if(s.type==='dalam'){
     t.push(['Periksa jenis kesalahan',`Lihat catatan kesalahanmu di Peta. Kalau banyak salah konsep di ${m.t}, baca ulang bagian itu.`,'#peta']);
+    t.push(['Baca pendalaman','Buka tab Pendalaman, lalu kerjakan soal tantangannya di kertas sebelum melihat langkahnya.','#m-'+m.id+'-dalam']);
     t.push(['Soal penalaran',`Target ${Z} soal tingkat menengah dan penalaran.`,'#latihan-'+m.id+'.3']);
     t.push(['Ajarkan ke orang lain',`Minta Tanya AI mengujimu tentang ${m.t}, atau jelaskan ke teman.`,'#tanya']);
     if(s.last)t.push(['Tes naik tangga',`10 soal, lulus 80%. Kalau lulus, materi ini masuk jadwal ulangan otomatis.`,'#m-'+m.id+'-naik']);
@@ -74,7 +86,7 @@ function rbStatus(P){const st=rbS()||{};const done=st.done||{};const today=rbISO
 function viewRencana(){
   const st=rbS();let dur=st?st.dur:6,spw=st?st.spw:RB_OPT[6].spw,start=st?st.start:rbISO(new Date()),from=st?st.from||1:S.start||1;
   app.innerHTML=`<p class="eyebrow">Jadwal per sesi · diukur dari soal yang beres</p><h1>Rencana belajar</h1>
-  <p class="lead muted" style="max-width:68ch">Pilih lama belajar, titik mulai, dan banyak sesi per minggu. Setiap sesi memakai tiga tahap: paham konsep, lihat contoh, kerjakan sendiri, lalu ditutup tes singkat. Sesi selesai kalau target soalnya beres, bukan karena waktunya habis.</p>
+  <p class="lead muted" style="max-width:68ch">Pilih lama belajar, titik mulai, dan banyak sesi per minggu. Setiap sesi belajar memakai tiga tahap: paham konsep, lihat contoh, kerjakan sendiri, lalu ditutup tes singkat. Rencana yang lebih panjang punya sesi pendalaman. Sesi selesai kalau target soalnya beres, bukan karena waktunya habis.</p>
   <div class="card section"><p class="eyebrow">Pilih durasi</p><div class="row" style="gap:6px;flex-wrap:wrap" id="rbd">${Object.keys(RB_OPT).map(k=>`<button class="chip" data-d="${k}" aria-pressed="${+k===dur}">${RB_OPT[k].n}</button>`).join('')}</div>
    <div class="row" style="gap:14px;margin-top:12px;flex-wrap:wrap"><label class="v3grp"><span class="eyebrow">Mulai</span><input type="date" id="rbs" value="${start}"></label>
    <label class="v3grp"><span class="eyebrow">Mulai dari</span><select id="rbfr">${TAHAP.map(b=>`<option value="${b.b}" ${b.b===from?'selected':''}>${b.n}: ${esc(b.t)}</option>`).join('')}</select></label><label class="v3grp"><span class="eyebrow">Sesi per minggu</span><select id="rbw">${[2,3,4,5,6,7].map(n=>`<option value="${n}">${n} sesi</option>`).join('')}</select></label></div>
@@ -101,7 +113,7 @@ function viewRencana(){
      <div style="position:relative;height:18px;font:.72rem var(--f-mono);color:var(--muted)">${mon.filter(Boolean).filter((m,i,a)=>a.length<=13||i%2===0).map(m=>`<span style="position:absolute;left:${m.i/P.T*100}%">${m.n}</span>`).join('')}</div>
      <div class="grid g3" style="margin-top:10px;gap:8px">${TAHAP.map(b=>{const sp=blokSpan(b.b);return sp?`<div style="font-size:.85rem"><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${RB_BCOL[b.b-1]}"></span> <b>Tahap ${b.b}</b> ${esc(b.t)}<br><span class="muted">sesi ${sp[0].no}–${sp[1].no} · ${sp[0].date.toLocaleDateString('id-ID',{day:'numeric',month:'short'})} s.d. ${sp[1].date.toLocaleDateString('id-ID',{day:'numeric',month:'short'})}</span></div>`:''}).join('')}
       <div style="font-size:.85rem"><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#999;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.6) 0 2px,transparent 2px 5px)"></span> Garis miring = ulangan berjarak<br><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#555"></span> TO = try out dan tes akhir</div></div>
-     <ol class="steps" style="margin-top:12px;font-size:.92rem"><li><b>Fase 1, belajar (sesi 1–${P.seq.filter(s=>s.type!=='akhir').length}):</b> materi berurutan dari ${TH(from).n} sampai Tahap 5. Tiap sesi ditutup tes 5 sampai 12 soal${P.B?', tiap tahap ditutup tes 15 soal':''}.</li>${P.R?`<li><b>Ulangan berjarak (${P.R} sesi, diselipkan):</b> tiap tahap dipanggil lagi dengan jarak yang makin panjang setelah selesai dipelajari, supaya tidak lupa.</li>`:''}<li><b>Fase akhir (${P.F} sesi):</b> try out CBT, paket penalaran, soal cerita, dan tes akhir 30 soal.</li></ol></div>`;
+     <ol class="steps" style="margin-top:12px;font-size:.92rem"><li><b>Fase 1, belajar (sesi 1–${P.seq.filter(s=>s.type!=='akhir').length}):</b> materi berurutan dari ${TH(from).n} sampai Tahap 7. Tiap sesi ditutup tes 5 sampai 12 soal${P.B?', tiap tahap ditutup tes 15 soal':''}.</li>${P.R?`<li><b>Ulangan berjarak (${P.R} sesi, diselipkan):</b> tiap tahap dipanggil lagi dengan jarak yang makin panjang setelah selesai dipelajari, supaya tidak lupa.</li>`:''}<li><b>Fase akhir (${P.F} sesi):</b> try out CBT, paket penalaran, soal cerita, dan tes akhir 30 soal.</li></ol></div>`;
     progress();list();
   };
   const progress=()=>{const box=$('#rbprog');if(!st){box.innerHTML='';return}const Pa=rbPlan(st.dur,st.spw,rbParse(st.start),st.from||1),x=rbStatus(Pa);

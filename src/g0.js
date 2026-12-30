@@ -35,7 +35,7 @@ const mod=id=>{GCUR=id;GEN[id]=GEN[id]||[]};
 /* g(level, nama, fn): level 1 dasar, 2 menengah, 3 penalaran */
 const g=(l,n,fn)=>GEN[GCUR].push({l,n,fn});
 function genQ(id,gi,seed){const G=GEN[id][gi];
-  for(let k=0;k<300;k++){const r=RG(mkRng(id+'|'+G.n+'|'+seed+'|'+k));for(let z=0;z<4;z++)r.f();const x=G.fn(r);if(!x)continue;
+  for(let k=0;k<300;k++){const r=RG(mkRng((G.src||id)+'|'+G.n+'|'+seed+'|'+k));for(let z=0;z<4;z++)r.f();const x=G.fn(r);if(!x)continue;
     const o=[...new Set(x.o.map(String))];if(o.length<4||o[0]!==String(x.o[0]))continue;
     return{t:id,l:G.l,g:gi,q:x.q,o:o.slice(0,5),a:0,e:x.e}}
   throw new Error('gagal membuat soal '+id+' '+G.n)}

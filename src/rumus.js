@@ -124,12 +124,86 @@ const RUMUS=[
 ['Integral tentu',R`$\int_a^bf(x)\,dx=F(b)-F(a)$`,'Atas dikurangi bawah.','integral'],
 ['Luas antara dua kurva',R`$\int_a^b(y_{atas}-y_{bawah})\,dx$`,'Gambar dulu supaya tahu mana yang di atas.','integral'],
 ['Volume benda putar',R`$V=\pi\int_a^by^2\,dx$`,'Tumpukan cakram tipis, diputar terhadap sumbu-$x$.','integral']];
+
+/* ---- tambahan v2 dan pemetaan rumus lama ke bab baru ---- */
+Object.entries({oper:['Urutan operasi','Distributif'],bulat:['Tanda perkalian','Mengurangi negatif'],desimal:['Persen'],ukur:['Kecepatan','Satuan volume'],lingkar:['Lingkaran'],pyth:['Pythagoras'],sudut:['Jumlah sudut segi-n'],sebangun:['Kesebangunan'],dim3:['Diagonal kubus'],
+ aljabar:['Selisih kuadrat','Kuadrat sempurna'],linear:['Balik tanda'],peluang:['Peluang','Peluang komplemen','Frekuensi harapan'],akar:['Kali dan bagi pangkat','Pangkat dari pangkat','Pangkat nol dan negatif','Pangkat pecahan','Merasionalkan'],uang:['Bunga majemuk'],apturun:['Titik ekstrem'],apint:['Luas antara dua kurva','Volume benda putar']})
+ .forEach(([k,v])=>v.forEach(n=>{RUMUS.find(r=>r[0]===n)[3]=k}));
+RUMUS.push(
+['Nilai angka','angka × nilai tempat','Bergeser satu tempat ke kiri berarti 10 kali.','bil'],
+['Pembulatan','0–4 turun, 5–9 naik','Lihat satu angka di kanan tempat yang dibulatkan.','bil'],
+['Pembagian bersisa',R`$n=\text{pembagi}\times\text{hasil}+\text{sisa}$`,'Sisa selalu lebih kecil daripada pembaginya.','oper'],
+['Persen berurutan',R`naik $p\%$: $\times(1+\frac p{100})$; turun: $\times(1-\frac p{100})$`,'Dikalikan, bukan dijumlahkan persennya.','desimal'],
+['Debit',R`$\text{debit}=\frac{\text{volume}}{\text{waktu}}$`,'1 liter sama dengan 1 dm³.','ukur'],
+['Km/jam ke m/detik',R`$1\text{ m/s}=3{,}6\text{ km/jam}$`,'Dari km/jam ke m/detik, bagi 3,6.','ukur'],
+['Sudut pada garis sejajar','Sehadap sama, berseberangan sama, sepihak berjumlah 180°','Semuanya berasal dari sudut lurus dan sudut bertolak belakang.','sudut'],
+['Sudut luar segitiga','Sama dengan jumlah dua sudut dalam yang tidak bersisian','Karena jumlah ketiga sudut dalam 180°.','sudut'],
+['Jarum jam',R`$|30j-5{,}5m|$ derajat`,'Kalau lebih dari 180°, kurangkan dari 360°.','sudut'],
+['Busur dan juring',R`$\frac{\alpha}{360^\circ}\times2\pi r$ dan $\frac{\alpha}{360^\circ}\times\pi r^2$`,'Pecahan yang sama untuk busur dan juring.','lingkar'],
+['Sudut keliling',R`$\frac12\times$ sudut pusat`,'Menghadap busur yang sama. Menghadap diameter berarti 90°.','lingkar'],
+['Memfaktorkan',R`$x^2+(p+q)x+pq=(x+p)(x+q)$`,'Cari dua bilangan: hasil kali $pq$, jumlah $p+q$.','aljabar'],
+['Pangkat tiga',R`$(a+b)^3=a^3+3a^2b+3ab^2+b^3$`,'Koefisiennya baris ketiga segitiga Pascal.','aljabar'],
+['Notasi ilmiah',R`$a\times10^n$ dengan $1\le a<10$`,'Pangkat negatif untuk bilangan kecil.','akar'],
+['Perkalian akar',R`$\sqrt a\cdot\sqrt b=\sqrt{ab}$`,R`Hanya untuk kali dan bagi. $\sqrt{a+b}\ne\sqrt a+\sqrt b$.`,'akar'],
+['Korespondensi satu-satu',R`$n!$`,'Ada kalau banyak anggota kedua himpunan sama, yaitu $n$.','relasi'],
+['Banyak fungsi',R`dari $A$ ke $B$: $n(B)^{n(A)}$`,'Tiap anggota $A$ bebas memilih satu anggota $B$.','relasi'],
+['Jarak titik ke garis',R`$\frac{|ax_1+by_1+c|}{\sqrt{a^2+b^2}}$`,'Garisnya ditulis $ax+by+c=0$ dulu.','garis'],
+['Jarak dua titik',R`$\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$`,'Pythagoras di bidang koordinat.','pyth'],
+['Segitiga istimewa',R`$45^\circ$: $1:1:\sqrt2$; $30^\circ$-$60^\circ$: $1:\sqrt3:2$`,'Sisi terpendek di depan sudut terkecil.','pyth'],
+['Ruas sejajar pada trapesium',R`$x=\frac{na+mb}{m+n}$`,R`$m$ jarak dari sisi $a$, $n$ jarak dari sisi $b$.`,'sebangun'],
+['Peluang empiris',R`$\frac{\text{banyak muncul}}{\text{banyak percobaan}}$`,'Mendekati peluang teoretis kalau percobaannya banyak.','peluang'],
+['Nilai tunai',R`$M=\frac{M_n}{(1+b)^n}$`,'Kebalikan bunga majemuk.','uang'],
+['Tabungan rutin akhir periode',R`$A\cdot\frac{(1+b)^n-1}b$`,'Deret geometri dari semua setoran.','uang'],
+['Anuitas',R`$A=\frac{Mb}{1-(1+b)^{-n}}$`,'Cicilan tetap = angsuran + bunga.','uang'],
+['Model eksponen',R`$N=N_0(1\pm r)^t$`,'Tambah untuk tumbuh, kurang untuk luruh.','eks'],
+['Program linear','Nilai optimum ada di titik pojok','Hitung fungsi tujuan di semua titik pojok daerah penyelesaian.','optim'],
+['Panjang vektor',R`$|\vec a|=\sqrt{x^2+y^2+z^2}$`,'Pythagoras di ruang.','vektor'],
+['Perkalian titik',R`$\vec a\cdot\vec b=x_1x_2+y_1y_2+z_1z_2=|\vec a||\vec b|\cos\theta$`,'Hasilnya bilangan. Nol berarti tegak lurus.','vektor'],
+['Proyeksi vektor',R`$\frac{\vec a\cdot\vec b}{|\vec b|^2}\,\vec b$`,R`Panjangnya $\frac{\vec a\cdot\vec b}{|\vec b|}$.`,'vektor'],
+['Titik pembagi',R`$\vec p=\frac{n\vec a+m\vec b}{m+n}$ untuk $AP:PB=m:n$`,'Bobotnya bersilang.','vektor'],
+['Matriks rotasi',R`$\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}$`,'Kolomnya adalah bayangan (1,0) dan (0,1).','tmat'],
+['Komposisi transformasi',R`$M_2M_1$`,'Yang dikerjakan lebih dulu ditulis paling kanan.','tmat'],
+['Luas bayangan',R`$|\det M|\times\text{luas asal}$`,'Determinan negatif berarti arahnya terbalik.','tmat'],
+['Teorema sisa',R`$P(x)$ dibagi $(x-k)$ bersisa $P(k)$`,R`Untuk $(ax-b)$ sisanya $P(\frac ba)$.`,'poli'],
+['Teorema faktor',R`$P(k)=0\Leftrightarrow(x-k)$ faktor`,'Coba faktor dari suku tetapnya dulu.','poli'],
+['Vieta derajat 3',R`$x_1+x_2+x_3=-\frac ba,\ x_1x_2x_3=-\frac da$`,R`Jumlah hasil kali dua akar $\frac ca$.`,'poli'],
+['Persamaan lingkaran',R`$(x-a)^2+(y-b)^2=r^2$`,R`Bentuk umum: pusat $(-\frac A2,-\frac B2)$, $r=\sqrt{\frac{A^2}4+\frac{B^2}4-C}$.`,'konik'],
+['Garis singgung lingkaran',R`$x_1x+y_1y=r^2$`,'Di titik $(x_1,y_1)$ pada lingkaran berpusat $O$.','konik'],
+['Parabola (fokus)',R`$y^2=4px$`,R`Fokus $(p,0)$, direktriks $x=-p$.`,'konik'],
+['Elips',R`$\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$ dengan $c^2=a^2-b^2$`,'Jumlah jarak ke dua fokus $2a$.','konik'],
+['Hiperbola',R`$\frac{x^2}{a^2}-\frac{y^2}{b^2}=1$ dengan $c^2=a^2+b^2$`,R`Asimtot $y=\pm\frac bax$.`,'konik'],
+['Jarak pada kubus',R`titik ke diagonal ruang $\frac s3\sqrt6$`,R`Titik sudut ke bidang diagonal terdekat $\frac s3\sqrt3$.`,'dim3'],
+['Ingkaran implikasi',R`$\neg(p\Rightarrow q)\equiv p\wedge\neg q$`,'Janji dilanggar: syarat terjadi, akibatnya tidak.','logika'],
+['Kontraposisi',R`$p\Rightarrow q\equiv\neg q\Rightarrow\neg p$`,'Senilai. Konvers dan invers tidak senilai.','logika'],
+['De Morgan',R`$\neg(p\wedge q)\equiv\neg p\vee\neg q$`,'Dan menjadi atau, masing-masing diingkar.','logika'],
+['Penarikan kesimpulan','Modus ponens, modus tollens, silogisme',R`$p\Rightarrow q$ dan $\neg q$, maka $\neg p$ (tollens).`,'logika'],
+['Peluang gabungan',R`$P(A\cup B)=P(A)+P(B)-P(A\cap B)$`,'Kalau saling lepas, irisannya nol.','pmaj'],
+['Saling bebas',R`$P(A\cap B)=P(A)\cdot P(B)$`,'Berlaku hanya kalau kejadiannya tidak saling memengaruhi.','pmaj'],
+['Peluang bersyarat',R`$P(A|B)=\frac{P(A\cap B)}{P(B)}$`,'Ruang sampelnya mengecil menjadi $B$.','pmaj'],
+['Mean data kelompok',R`$\bar x=\frac{\sum f_ix_i}{\sum f_i}$`,'$x_i$ titik tengah kelas.','kelompok'],
+['Median data kelompok',R`$t_b+\frac{\frac n2-F}{f}\,p$`,R`$t_b$ tepi bawah, $F$ frekuensi kumulatif sebelumnya.`,'kelompok'],
+['Modus data kelompok',R`$t_b+\frac{d_1}{d_1+d_2}\,p$`,'$d_1$ selisih dengan kelas sebelumnya, $d_2$ dengan sesudahnya.','kelompok'],
+['Garis regresi',R`$b=\frac{n\sum xy-\sum x\sum y}{n\sum x^2-(\sum x)^2},\ a=\bar y-b\bar x$`,'Garisnya selalu melewati titik rata-rata.','regresi'],
+['Koefisien korelasi',R`$-1\le r\le1$`,'Mendekati 1 atau −1 berarti hubungan garis lurusnya kuat. Bukan bukti sebab-akibat.','regresi'],
+['Nilai harapan',R`$E(X)=\sum x\,P(x)$`,'Rata-rata jangka panjang.','distri'],
+['Distribusi binomial',R`$P(X=k)=\binom nkp^k(1-p)^{n-k}$`,R`Rata-rata $np$, ragam $np(1-p)$.`,'distri'],
+['Skor z',R`$z=\frac{x-\mu}\sigma$`,'Berapa simpangan baku dari rata-rata.','distri'],
+['Aturan 68–95–99,7',R`$\mu\pm\sigma$, $\mu\pm2\sigma$, $\mu\pm3\sigma$`,'Kira-kira bagian data di dalam rentang itu untuk distribusi normal.','distri'],
+['Kontinu di x = a',R`$\lim_{x\to a}f(x)=f(a)$`,'Limit kiri, limit kanan, dan nilainya harus sama.','limit'],
+['Garis singgung kurva',R`$y-f(a)=f'(a)(x-a)$`,'Gradiennya turunan di titik singgung.','apturun'],
+['Uji turunan kedua',R`$f''>0$ minimum, $f''<0$ maksimum`,R`Dipakai di titik dengan $f'=0$.`,'apturun'],
+['Kecepatan dan percepatan',R`$v=s'(t),\ a=v'(t)$`,'Turunan pertama dan kedua dari posisi.','apturun'],
+['Substitusi integral',R`$\int f(g(x))g'(x)\,dx=\int f(u)\,du$`,'Kebalikan aturan rantai.','integral'],
+['Luas parabola dan garis',R`$L=\frac{D\sqrt D}{6a^2}$`,R`$D$ dan $a$ dari persamaan selisih kedua kurva.`,'apint'],
+['Metode cincin',R`$V=\pi\int_a^b(R^2-r^2)\,dx$`,'Kuadratkan dulu masing-masing, baru dikurangkan.','apint'],
+['Jarak tempuh',R`$\int_a^b|v(t)|\,dt$`,'Tanpa nilai mutlak, hasilnya perpindahan.','apint']);
+RUMUS.sort((a,b)=>MODS.indexOf(MOD[a[3]])-MODS.indexOf(MOD[b[3]]));
 RUMUS.forEach((r,i)=>r.id=i);
 function viewRumus(){
   let th=0,mode='list',q='';
-  app.innerHTML=`<p class="eyebrow">${RUMUS.length} rumus dan istilah</p><h1>Rumus</h1><p class="lead muted" style="max-width:64ch">Tiap rumus ditemani alasannya. Pahami dulu lewat modul, lalu pakai kartu untuk memastikan masih ingat.</p>
+  app.innerHTML=`<p class="eyebrow">${RUMUS.length} rumus dan istilah</p><h1>Rumus</h1><p class="lead muted" style="max-width:64ch">Tiap rumus ditemani alasannya. Pahami dulu lewat babnya, lalu pakai kartu untuk memastikan masih ingat.</p>
   <div class="tabs"><button class="chip" data-gm="list" aria-pressed="true">Daftar</button><button class="chip" data-gm="card" aria-pressed="false">Kartu hafalan</button></div>
-  <div class="row" style="gap:6px">${[[0,'Semua'],...TAHAP.map(b=>[b.b,b.n+': '+b.t])].map(([k,l])=>`<button class="chip" data-gc="${k}" aria-pressed="${!k}">${esc(l)}</button>`).join('')}</div><div id="gbox" class="section" style="margin-top:16px"></div>`;
+  <div class="row" style="gap:6px">${[[0,'Semua'],...STG.map(b=>[b.b,b.b===8?b.n:b.n+': '+b.t])].map(([k,l])=>`<button class="chip" data-gc="${k}" aria-pressed="${!k}">${esc(l)}</button>`).join('')}</div><div id="gbox" class="section" style="margin-top:16px"></div>`;
   const pool=()=>RUMUS.filter(g=>(!th||MOD[g[3]].th===th)&&(!q||(g[0]+' '+g[2]+' '+MOD[g[3]].t).toLowerCase().includes(q.toLowerCase())));
   const go=()=>{const box=$('#gbox');
     if(mode==='list'){box.innerHTML=`<input type="search" id="gq" placeholder="Cari rumus…" value="${esc(q)}" style="max-width:420px" aria-label="Cari rumus"><div id="gt" class="rlist"></div>`;const fill=()=>{const p=pool();$('#gt').innerHTML=p.length?p.map(g=>`<div class="ritem"><div><b>${g[0]}</b><br><a href="#m-${g[3]}" class="note">${esc(MOD[g[3]].t)}</a></div><div class="rf">${fmt(g[1])}</div><div class="muted">${fmt(g[2])}</div></div>`).join(''):'<p class="muted">Tidak ditemukan.</p>'};$('#gq').oninput=e=>{q=e.target.value;fill()};fill()}

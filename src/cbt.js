@@ -5,12 +5,12 @@ const mixQ=(ts,n,w=[.3,.45,.25])=>{const a=draw(ts,Math.round(n*w[0]),[1]),b=dra
 function cbtPackages(){
   const P=(id,n,d,ts,k,min,w)=>({id,n,d:`${k} soal. ${d}`,min,build:()=>mixQ(ts,k,w)});
   return[
-   P('tryout','Try out lengkap SD sampai SMA','Campuran semua materi, dari dasar sampai penalaran.',MODS.map(m=>m.id),60,100),
-   P('nalar','Penalaran matematika','Hampir semuanya soal penalaran dan soal cerita, gaya seleksi masuk perguruan tinggi.',MODS.map(m=>m.id),30,55,[0,.25,.75]),
-   P('sd','Fondasi (SD)','Bilangan, pecahan, perbandingan, dan bangun.',idsBy(m=>m.th<=2),30,45,[.45,.4,.15]),
-   P('smp','Tingkat SMP','Fondasi, geometri, dan aljabar.',[...idsBy(m=>m.th===1||m.th===2||m.th===3),'stat','cacah','baris','trans','sosial'],40,70),
-   P('sma','Tingkat SMA','Trigonometri, fungsi, matriks, eksponen, sampai kalkulus.',[...idsBy(m=>m.th>=4),'kuadrat','spl','tidak'],40,75),
-   ...TAHAP.map(b=>P('t'+b.b,`${b.n}: ${b.t}`,`Materi: ${modsOf(b.b).map(m=>m.t).join(', ')}.`,modsOf(b.b).map(m=>m.id),20,b.b<=2?25:35)),
+   P('tryout','Try out lengkap SD sampai SMA','Campuran 50 bab, dari dasar sampai penalaran.',CORE.map(m=>m.id),60,100),
+   P('nalar','Penalaran matematika','Hampir semuanya soal penalaran dan soal cerita, gaya seleksi masuk perguruan tinggi.',CORE.map(m=>m.id),30,55,[0,.25,.75]),
+   P('sd','Tingkat SD','Seluruh Tahap 1, ditambah sudut, bangun datar, dan data.',[...idsBy(m=>m.th===1),'sudut','datar','ruang','stat'],30,45,[.45,.4,.15]),
+   P('smp','Tingkat SMP','Geometri, aljabar, dan peluang: Tahap 2 sampai 4.',idsBy(m=>m.th>=2&&m.th<=4),40,70),
+   P('sma','Tingkat SMA','Fungsi, trigonometri, vektor, statistika, sampai kalkulus: Tahap 5 sampai 7.',idsBy(m=>m.th>=5&&m.th<8),40,80),
+   ...TAHAP.map(b=>P('t'+b.b,`${b.n}: ${b.t}`,`${modsOf(b.b).length} bab: ${modsOf(b.b).map(m=>m.t).join(', ')}.`,modsOf(b.b).map(m=>m.id),b.b===5?30:20,b.b<=2?25:b.b===5?55:35)),
    {id:'custom',n:'Paket buatan sendiri',d:'Pilih materi, tingkat, jumlah soal, dan waktu.',min:0,custom:true}]}
 
 let CBT=null;const cbtSave=()=>{S.cbt=CBT;save()};
